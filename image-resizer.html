@@ -71,6 +71,58 @@ body>*:not(.novalyti-stars){position:relative;z-index:1}
 @keyframes starTwinkle{0%{opacity:.25;transform:translateY(0)}100%{opacity:.9;transform:translateY(-8px)}}
 @keyframes starDrift{from{transform:translateY(0)}to{transform:translateY(-16px)}}
 @media(prefers-reduced-motion:reduce){.novalyti-stars,.novalyti-stars:after{animation:none!important}}
+
+/* User-requested pure black galaxy with brighter, larger stars */
+html,body{background:#000!important;background-image:none!important}
+body:before{display:none!important;content:none!important}
+.novalyti-stars{background-color:#000!important;opacity:1!important;background-image:
+radial-gradient(3px 3px at 5% 13%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 11% 71%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 18% 29%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 24% 88%,#dce8ff 99%,transparent 100%),
+radial-gradient(3px 3px at 30% 48%,#fff 99%,transparent 100%),
+radial-gradient(5px 5px at 36% 16%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 42% 73%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 48% 36%,#e5edff 99%,transparent 100%),
+radial-gradient(4px 4px at 54% 91%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 60% 22%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 66% 59%,#dce8ff 99%,transparent 100%),
+radial-gradient(5px 5px at 72% 9%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 78% 79%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 84% 40%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 90% 68%,#eaf0ff 99%,transparent 100%),
+radial-gradient(2px 2px at 96% 18%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 2% 44%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 8% 95%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 15% 5%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 21% 61%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 27% 21%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 33% 97%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 40% 4%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 46% 58%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 52% 27%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 58% 82%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 64% 7%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 70% 46%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 76% 97%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 82% 25%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 88% 87%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 94% 52%,#fff 99%,transparent 100%)!important}
+.novalyti-stars:after{opacity:.95!important;background-image:
+radial-gradient(2px 2px at 7% 31%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 15% 91%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 21% 56%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 32% 7%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 38% 82%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 44% 44%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 56% 13%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 62% 76%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 69% 48%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 74% 25%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 81% 93%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 87% 12%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 94% 54%,#fff 99%,transparent 100%)!important}
+
 </style>
 </head>
 <body><div class="novalyti-stars" aria-hidden="true"></div><main class="wrap">
