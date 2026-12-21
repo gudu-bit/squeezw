@@ -71,8 +71,21 @@ input:focus,select:focus,textarea:focus,.editor textarea:focus{outline:2px solid
 
 </style>
 <script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
+<style>
+/* Deep-space starfield background */
+.novalyti-stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.88;background-image:
+radial-gradient(1px 1px at 4% 12%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 12% 68%,#dce8ff 99%,transparent 100%),radial-gradient(2px 2px at 18% 28%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 23% 86%,#c8d8ff 99%,transparent 100%),radial-gradient(1px 1px at 29% 47%,#fff 99%,transparent 100%),radial-gradient(2px 2px at 35% 16%,#e6edff 99%,transparent 100%),radial-gradient(1px 1px at 41% 72%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 47% 35%,#d7e2ff 99%,transparent 100%),radial-gradient(2px 2px at 53% 91%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 59% 22%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 65% 59%,#cbd9ff 99%,transparent 100%),radial-gradient(2px 2px at 71% 9%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 77% 78%,#e4eaff 99%,transparent 100%),radial-gradient(1px 1px at 83% 39%,#fff 99%,transparent 100%),radial-gradient(2px 2px at 89% 67%,#dce7ff 99%,transparent 100%),radial-gradient(1px 1px at 96% 18%,#fff 99%,transparent 100%);
+animation:starDrift 32s linear infinite alternate}
+.novalyti-stars:after{content:"";position:absolute;inset:-20%;opacity:.65;background-image:
+radial-gradient(1px 1px at 7% 31%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 15% 91%,#dce8ff 99%,transparent 100%),radial-gradient(2px 2px at 21% 56%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 32% 7%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 38% 82%,#cbd9ff 99%,transparent 100%),radial-gradient(2px 2px at 44% 44%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 56% 13%,#dce8ff 99%,transparent 100%),radial-gradient(1px 1px at 62% 76%,#fff 99%,transparent 100%),radial-gradient(2px 2px at 69% 48%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 74% 25%,#dce8ff 99%,transparent 100%),radial-gradient(1px 1px at 81% 93%,#fff 99%,transparent 100%),radial-gradient(2px 2px at 87% 12%,#eaf0ff 99%,transparent 100%),radial-gradient(1px 1px at 94% 54%,#fff 99%,transparent 100%);
+animation:starTwinkle 5s ease-in-out infinite alternate}
+body>*:not(.novalyti-stars){position:relative;z-index:1}
+@keyframes starTwinkle{0%{opacity:.25;transform:translateY(0)}100%{opacity:.9;transform:translateY(-8px)}}
+@keyframes starDrift{from{transform:translateY(0)}to{transform:translateY(-16px)}}
+@media(prefers-reduced-motion:reduce){.novalyti-stars,.novalyti-stars:after{animation:none!important}}
+</style>
 </head>
-<body><main class="wrap">
+<body><div class="novalyti-stars" aria-hidden="true"></div><main class="wrap">
 <header class="nav"><a class="logo" href="/" style="text-decoration:none;color:inherit">◈ NOVALYTI<span>.</span></a><a class="pill" href="/">← All file tools</a></header>
 <section class="hero"><div class="eyebrow">Free online writing assistant</div><h1>Free AI Text Humanizer &amp; <span>Writing Assistant</span></h1><p>Humanize AI text online by making stiff or repetitive writing sound more natural. You can also paraphrase, correct grammar, simplify sentences, summarize text and change tone.</p></section>
 <section class="card" style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0">
