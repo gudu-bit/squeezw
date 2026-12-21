@@ -46,12 +46,163 @@
 .result{display:none;margin-top:18px;background:#f5f9ff;border:1px solid #dce7f5;border-radius:13px;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.stat{background:#fff;padding:12px;border:1px solid var(--line);border-radius:10px}.stat small{color:var(--muted);display:block}.stat b{font-size:19px}.download{color:#1d4ed8;font-weight:700;text-decoration:none}.queue{margin-top:14px;color:var(--muted);font-size:13px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{border:1px solid var(--line);background:#fff;border-radius:13px;padding:15px}.feature b{display:block;margin:6px 0}.feature p{margin:0;color:var(--muted);font-size:13px}.footer{text-align:center;color:#88808a;font-size:12px;margin-top:25px}
 .seo-content{margin-top:28px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:16px}.seo-content h2{font-size:22px;letter-spacing:-.5px;margin:22px 0 8px}.seo-content h2:first-child{margin-top:0}.seo-content h3{font-size:16px;margin:0 0 6px}.seo-content p{color:var(--muted);margin:0 0 12px}.seo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.seo-grid article{background:#f8fbff;border:1px solid var(--line);border-radius:12px;padding:14px}.seo-grid p{font-size:13px;margin:0}.seo-content details{border-top:1px solid var(--line);padding:12px 0}.seo-content summary{font-weight:700;cursor:pointer}.seo-content details p{margin:8px 0 0}
 @media(max-width:680px){.wrap{padding:18px 14px}.nav{margin-bottom:34px}.controls,.features,.seo-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.panel{padding:14px}.hero h1{letter-spacing:-1px}}
+
+/* Novalyti modern motion design */
+:root{--bg:#080d1b;--panel:#101a2e;--muted:#a8b4ca;--line:rgba(154,178,224,.18);--text:#f4f7ff;--a:#8b7cff;--b:#42d6c8}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(83,69,220,.22),transparent 35%),radial-gradient(ellipse at 90% 24%,rgba(30,196,184,.14),transparent 32%),linear-gradient(145deg,#080d1b 0%,#0c1427 55%,#10152a 100%);color:var(--text);min-height:100vh;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(75px);opacity:.25;animation:ambientFloat 15s ease-in-out infinite alternate}
+body:before{width:280px;height:280px;top:18%;left:-130px;background:#6d5dfc}
+body:after{width:340px;height:340px;right:-170px;bottom:8%;background:#16c9b7;animation-delay:-7s}
+.wrap{max-width:1120px;padding:28px 24px 76px}
+.nav{margin-bottom:64px}
+.logo{color:#f6f8ff;font-size:24px;letter-spacing:-1.3px;text-decoration:none}
+.logo span{color:#54e0d0}
+.pill{background:rgba(255,255,255,.06);border-color:rgba(165,183,232,.22);color:#d8e1f5;backdrop-filter:blur(16px);transition:.25s}
+.pill:hover{transform:translateY(-2px);border-color:#7d8bff;background:rgba(255,255,255,.1)}
+.hero{position:relative;max-width:820px;margin-bottom:38px;animation:heroEnter .8s cubic-bezier(.2,.8,.2,1) both}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#a9a0ff;background:rgba(139,124,255,.12);border:1px solid rgba(139,124,255,.28);padding:7px 13px;border-radius:99px;letter-spacing:1.3px}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#54e0d0;box-shadow:0 0 14px #54e0d0;animation:pulseDot 1.8s ease-in-out infinite}
+.hero h1{font-size:clamp(40px,6.2vw,70px);line-height:1.02;letter-spacing:-3px;margin:20px 0 16px}
+.grad{background:linear-gradient(100deg,#9d91ff 5%,#63d9dc 48%,#a4f0c4 90%);background-size:200% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:gradientFlow 7s ease-in-out infinite}
+.hero p{color:#aab6ce;font-size:17px;max-width:690px;margin:0 auto}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:28px auto 0;min-height:54px}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(162,181,231,.2);border-radius:14px;background:rgba(255,255,255,.055);color:#dce5f9;font-size:12px;box-shadow:0 12px 34px rgba(0,0,0,.12);backdrop-filter:blur(12px);animation:chipFloat 5s ease-in-out infinite}
+.hero-chip:nth-child(2){animation-delay:-1.7s}.hero-chip:nth-child(3){animation-delay:-3.2s}
+.hero-chip span{font-size:16px}
+.panel{position:relative;background:linear-gradient(145deg,rgba(21,32,56,.96),rgba(14,23,42,.96));border:1px solid rgba(154,178,224,.22);border-radius:24px;padding:26px;box-shadow:0 28px 90px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(18px);animation:panelEnter .9s .1s both}
+.tabs{gap:9px}
+.tab{background:rgba(255,255,255,.045);border:1px solid rgba(154,178,224,.18);color:#bac6dd;border-radius:12px;padding:11px 17px;transition:transform .2s,border-color .2s,background .2s}
+.tab:hover{transform:translateY(-2px);border-color:rgba(139,124,255,.65);color:white}
+.tab.active{background:linear-gradient(120deg,rgba(139,124,255,.24),rgba(66,214,200,.13));border-color:rgba(139,124,255,.7);color:#e9e7ff;box-shadow:0 0 24px rgba(139,124,255,.13)}
+.drop{border:1.5px dashed rgba(127,158,231,.62);background:linear-gradient(135deg,rgba(139,124,255,.08),rgba(66,214,200,.045));border-radius:18px;min-height:205px;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+.drop:hover,.drop.over{transform:translateY(-2px);border-color:#62ddd2;background:linear-gradient(135deg,rgba(139,124,255,.15),rgba(66,214,200,.1));box-shadow:0 12px 38px rgba(66,214,200,.08)}
+.uploadicon{width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#8272ff,#38cfc2);color:#071321;box-shadow:0 8px 28px rgba(89,139,255,.3);animation:iconBob 3s ease-in-out infinite}
+.drop strong{color:#f3f6ff;font-size:18px}.drop small{color:#9eacc7}
+.controls{gap:13px}
+.field{background:rgba(255,255,255,.045);border:1px solid rgba(154,178,224,.17);border-radius:14px;color:#eaf0ff}
+.field label{color:#d4def1}
+.field input[type=number],.field select,.field input[type=url],.field input[type=text]{background:#0b1426!important;border:1px solid rgba(154,178,224,.22)!important;color:#f2f5ff!important}
+.field input:focus,.field select:focus{outline:2px solid rgba(139,124,255,.45)!important;border-color:#9387ff!important}
+.target-note,.hint,.queue{color:#9baac5}
+.btn{background:linear-gradient(110deg,#8272ff,#39cfc2);color:#071321;border-radius:12px;padding:13px 21px;box-shadow:0 9px 26px rgba(100,118,255,.2);transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{background:linear-gradient(110deg,#9a8eff,#60e5d8);transform:translateY(-2px);box-shadow:0 13px 32px rgba(100,118,255,.28);filter:saturate(1.1)}
+.btn:active{transform:translateY(0) scale(.98)}
+.result{background:rgba(8,15,29,.7);border-color:rgba(154,178,224,.2);color:#eff4ff}
+.stat{background:rgba(255,255,255,.05);border-color:rgba(154,178,224,.16);border-radius:12px}.stat small{color:#aab6ce}.stat b{color:#fff}
+.download,.seo-content a,.footer a{color:#83ddd9}
+.features{gap:14px;margin-top:20px}
+.feature{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(23,35,61,.88),rgba(14,24,43,.88));border:1px solid rgba(154,178,224,.18);border-radius:17px;padding:19px;color:#68ddd2;transition:transform .25s,border-color .25s,box-shadow .25s}
+.feature:after{content:"";position:absolute;width:110px;height:110px;right:-55px;top:-65px;border-radius:50%;background:rgba(139,124,255,.12);filter:blur(2px);transition:transform .35s}
+.feature:hover{transform:translateY(-5px);border-color:rgba(139,124,255,.6);box-shadow:0 18px 40px rgba(0,0,0,.2)}
+.feature:hover:after{transform:scale(1.8)}
+.feature b{color:#f2f5ff;font-size:15px}.feature p{color:#aab6ce}
+.seo-content{margin-top:30px;padding:26px;background:rgba(18,29,51,.86);border:1px solid rgba(154,178,224,.18);border-radius:20px;box-shadow:0 18px 48px rgba(0,0,0,.14)}
+.seo-content h2{color:#f3f6ff}.seo-content p{color:#aab6ce}
+.seo-grid article{background:rgba(255,255,255,.035);border:1px solid rgba(154,178,224,.14);border-radius:14px;transition:transform .22s,border-color .22s,background .22s}
+.seo-grid article:hover{transform:translateY(-4px);border-color:rgba(66,214,200,.55);background:rgba(255,255,255,.06)}
+.seo-grid h3 a{color:#c4c0ff;text-decoration:none}.seo-grid h3 a:hover{color:#7fe4dc}
+.seo-content details{border-color:rgba(154,178,224,.16)}.seo-content summary{color:#edf2ff}
+.footer{color:#8493ae}
+@keyframes ambientFloat{from{transform:translate3d(0,-15px,0) scale(.9)}to{transform:translate3d(35px,35px,0) scale(1.15)}}
+@keyframes heroEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes panelEnter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulseDot{0%,100%{opacity:1;box-shadow:0 0 14px #54e0d0}50%{opacity:.45;box-shadow:0 0 3px #54e0d0}}
+@keyframes gradientFlow{0%,100%{background-position:0% center}50%{background-position:100% center}}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes iconBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-3deg)}}
+@media(max-width:680px){.wrap{padding:18px 14px 50px}.nav{margin-bottom:42px}.hero h1{letter-spacing:-1.8px}.panel{padding:15px;border-radius:18px}.hero-visual{gap:7px}.hero-chip{padding:8px 10px}.seo-content{padding:18px}.features{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 <script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
+<style>
+/* Deep-space starfield background */
+.novalyti-stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.88;background-image:
+radial-gradient(1px 1px at 4% 12%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 12% 68%,#dce8ff 99%,transparent 100%),radial-gradient(2px 2px at 18% 28%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 23% 86%,#c8d8ff 99%,transparent 100%),radial-gradient(1px 1px at 29% 47%,#fff 99%,transparent 100%),radial-gradient(2px 2px at 35% 16%,#e6edff 99%,transparent 100%),radial-gradient(1px 1px at 41% 72%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 47% 35%,#d7e2ff 99%,transparent 100%),radial-gradient(2px 2px at 53% 91%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 59% 22%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 65% 59%,#cbd9ff 99%,transparent 100%),radial-gradient(2px 2px at 71% 9%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 77% 78%,#e4eaff 99%,transparent 100%),radial-gradient(1px 1px at 83% 39%,#fff 99%,transparent 100%),radial-gradient(2px 2px at 89% 67%,#dce7ff 99%,transparent 100%),radial-gradient(1px 1px at 96% 18%,#fff 99%,transparent 100%);
+animation:starDrift 32s linear infinite alternate}
+.novalyti-stars:after{content:"";position:absolute;inset:-20%;opacity:.65;background-image:
+radial-gradient(1px 1px at 7% 31%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 15% 91%,#dce8ff 99%,transparent 100%),radial-gradient(2px 2px at 21% 56%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 32% 7%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 38% 82%,#cbd9ff 99%,transparent 100%),radial-gradient(2px 2px at 44% 44%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 56% 13%,#dce8ff 99%,transparent 100%),radial-gradient(1px 1px at 62% 76%,#fff 99%,transparent 100%),radial-gradient(2px 2px at 69% 48%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 74% 25%,#dce8ff 99%,transparent 100%),radial-gradient(1px 1px at 81% 93%,#fff 99%,transparent 100%),radial-gradient(2px 2px at 87% 12%,#eaf0ff 99%,transparent 100%),radial-gradient(1px 1px at 94% 54%,#fff 99%,transparent 100%);
+animation:starTwinkle 5s ease-in-out infinite alternate}
+body>*:not(.novalyti-stars){position:relative;z-index:1}
+@keyframes starTwinkle{0%{opacity:.25;transform:translateY(0)}100%{opacity:.9;transform:translateY(-8px)}}
+@keyframes starDrift{from{transform:translateY(0)}to{transform:translateY(-16px)}}
+@media(prefers-reduced-motion:reduce){.novalyti-stars,.novalyti-stars:after{animation:none!important}}
+
+/* User-requested pure black galaxy with brighter, larger stars */
+html,body{background:#000!important;background-image:none!important}
+body:before{display:none!important;content:none!important}
+.novalyti-stars{background-color:#000!important;opacity:1!important;background-image:
+radial-gradient(3px 3px at 5% 13%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 11% 71%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 18% 29%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 24% 88%,#dce8ff 99%,transparent 100%),
+radial-gradient(3px 3px at 30% 48%,#fff 99%,transparent 100%),
+radial-gradient(5px 5px at 36% 16%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 42% 73%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 48% 36%,#e5edff 99%,transparent 100%),
+radial-gradient(4px 4px at 54% 91%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 60% 22%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 66% 59%,#dce8ff 99%,transparent 100%),
+radial-gradient(5px 5px at 72% 9%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 78% 79%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 84% 40%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 90% 68%,#eaf0ff 99%,transparent 100%),
+radial-gradient(2px 2px at 96% 18%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 2% 44%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 8% 95%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 15% 5%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 21% 61%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 27% 21%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 33% 97%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 40% 4%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 46% 58%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 52% 27%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 58% 82%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 64% 7%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 70% 46%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 76% 97%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 82% 25%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 88% 87%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 94% 52%,#fff 99%,transparent 100%)!important}
+.novalyti-stars:after{opacity:.95!important;background-image:
+radial-gradient(2px 2px at 7% 31%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 15% 91%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 21% 56%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 32% 7%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 38% 82%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 44% 44%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 56% 13%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 62% 76%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 69% 48%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 74% 25%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 81% 93%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 87% 12%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 94% 54%,#fff 99%,transparent 100%)!important}
+
+</style>
+<style id="novalyti-orbit-loader-style">
+#novalyti-processing{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(4,28,92,.94);backdrop-filter:blur(9px);color:#fff;font-family:inherit}
+#novalyti-processing.active{display:flex}
+.nv-loader-card{width:min(90vw,440px);padding:34px 24px 28px;text-align:center;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:radial-gradient(ellipse at center,rgba(18,74,180,.88),rgba(3,17,62,.98) 72%);box-shadow:0 20px 80px #000}
+.nv-space{position:relative;width:250px;height:190px;margin:0 auto 18px;overflow:hidden}
+.nv-sun{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9b0,#ffbd24 38%,#ff6b00 72%);box-shadow:0 0 18px 7px #ff9d24,0 0 48px 15px rgba(255,123,0,.42)}
+.nv-orbit{position:absolute;left:50%;top:50%;border:1px solid rgba(130,183,255,.5);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg)}
+.nv-orbit i{position:absolute;left:50%;top:0;width:9px;height:9px;margin:-4px;border-radius:50%;background:linear-gradient(135deg,#b8f2ff,#287bff);box-shadow:0 0 12px #64baff}
+.nv-orbit.o1{width:76px;height:38px;animation:nv-orbit 18s linear infinite}
+.nv-orbit.o2{width:126px;height:66px;animation:nv-orbit 27s linear infinite}
+.nv-orbit.o3{width:184px;height:98px;animation:nv-orbit 36s linear infinite}
+.nv-orbit.o4{width:238px;height:132px;animation:nv-orbit 48s linear infinite}
+.nv-orbit.o2 i{background:#e7a85a}.nv-orbit.o3 i{width:12px;height:12px;margin:-6px;background:linear-gradient(135deg,#a8efff,#1687ff)}.nv-orbit.o4 i{width:15px;height:15px;margin:-7px;background:linear-gradient(135deg,#fff1b5,#d39a48)}
+@keyframes nv-orbit{from{transform:translate(-50%,-50%) rotate(-18deg)}to{transform:translate(-50%,-50%) rotate(342deg)}}
+.nv-loader-title{font-size:18px;font-weight:750;letter-spacing:.02em;margin:0 0 8px}
+.nv-loader-sub{font-size:13px;opacity:.7;margin:0}
+@media(prefers-reduced-motion:reduce){.nv-orbit{animation:none!important}}
+</style>
 </head>
-<body><main class="wrap">
+<body><div class="novalyti-stars" aria-hidden="true"></div><main class="wrap">
 <header class="nav"><div class="logo">◈ NOVALYTI<span>.</span></div><a class="pill" href="/ai-writer.html" style="text-decoration:none;color:#1d4ed8;font-weight:700">✦ AI Writer</a></header>
-<section class="hero"><div class="eyebrow">Free online file tools</div><h1>Free Online <span class="grad">Image &amp; PDF Compressor</span></h1><p>Compress JPG, PNG and WebP images, reduce PDF file sizes, merge or split PDFs, and convert supported files online. Use Novalyti free in your browser, with no software installation.</p></section>
+<section class="hero"><div class="eyebrow">Free online file tools</div><h1>Free Online <span class="grad">Image, PDF &amp; File Tools</span></h1><p>Compress images, resize photos, convert WebP, reduce PDF sizes and manage documents online for free. Use Novalyti in your browser, with no software installation.</p><div class="hero-visual" aria-hidden="true"><div class="hero-chip"><span>✦</span> Smart file tools</div><div class="hero-chip"><span>⚡</span> Fast in-browser processing</div><div class="hero-chip"><span>◇</span> Free to use</div></div></section>
 <section class="panel" id="tool">
 <div class="tabs" role="tablist"><button class="tab active" data-kind="image">▧ Images</button><button class="tab" data-kind="pdf">▤ PDF</button><button class="tab" data-kind="video">▶ Video</button><button class="tab" data-kind="audio">♫ Audio</button></div>
 <label class="drop" id="drop"><div class="uploadicon" id="ico">⇧</div><strong id="dropTitle">Drop your images here</strong><small id="dropSub">or click to browse · JPG, PNG, WebP</small><input id="file" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
@@ -101,20 +252,30 @@
   <div class="field" id="pdfPagesField" style="display:none"><label>Page range (for split)</label><input id="pdfPages" type="text" placeholder="Example: 1-3,5 (blank = all pages)"></div>
   <div class="field" id="pdfRotateField" style="display:none"><label>Rotation angle</label><select id="pdfRotation"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select></div>
  </div>
- <div class="target-note">PDF to Word / Excel / PowerPoint exports extracted text; it does not preserve original layout, tables, or images. PDF compression rebuilds pages as images, so searchable text and vector content are not retained. Scanned PDFs need OCR for text extraction.</div>
+ <div class="target-note">PDF to Word / Excel / PowerPoint exports extracted text; it does not preserve original layout, tables, or images. PDF optimization preserves selectable text and vector content. It may not shrink PDFs dominated by large embedded images; keep an original copy and check the result.</div>
 </div>
 <div class="action"><button class="btn" id="go" disabled>Compress files ↗</button><span class="hint" id="hint">Choose files to get started.</span></div>
 <div class="queue" id="queue"></div>
 <div class="result" id="result"><b>Compression complete</b><div class="stats"><div class="stat"><small>Original size</small><b id="before">—</b></div><div class="stat"><small>New size</small><b id="after">—</b></div><div class="stat"><small>Space saved</small><b id="saved">—</b></div></div><div id="links"></div></div>
 </section>
-<section class="features"><div class="feature">🖼️ <b>Image compression</b><p>Resize and convert JPG, PNG and WebP images using your browser's canvas.</p></div><div class="feature">📄 <b>PDF optimization</b><p>Rebuild PDFs from optimized page images to reduce scanned or image-heavy documents.</p></div><div class="feature">🎬 <b>Media tools</b><p>Video and audio conversion controls are provided where your browser supports recording and decoding APIs.</p></div></section>
+<section class="features"><div class="feature">🖼️ <b>Image compression</b><p>Resize and convert JPG, PNG and WebP images using your browser's canvas.</p></div><div class="feature">📄 <b>PDF optimization</b><p>Optimize PDF structure while preserving selectable text and vector content. File-size savings depend on the document.</p></div><div class="feature">🎬 <b>Media tools</b><p>Video and audio conversion controls are provided where your browser supports recording and decoding APIs.</p></div></section>
 <section class="seo-content" aria-labelledby="guides-heading">
 <h2 id="guides-heading">Free guides: learn how to compress and improve files</h2>
 <p>Get practical tips before using the tools. These step-by-step guides explain formats, settings and common problems.</p>
 <div class="seo-grid">
 <article><h3><a href="/guides/compress-images-online.html">How to compress images online</a></h3><p>Choose JPG, PNG or WebP, adjust quality and reduce image size while checking the result.</p></article>
 <article><h3><a href="/guides/compress-pdf-online.html">How to compress a PDF online</a></h3><p>Understand why PDFs are large and how to reduce size while checking pages and readability.</p></article>
-<article><h3><a href="/guides/humanize-ai-text.html">How to make AI text sound natural</a></h3><p>Practical editing advice for clearer writing, accuracy and your own voice.</p></article>
+<article><h3><a href="/guides/humanize-ai-text.html">How to make AI text sound natural</a></h3><p>Practical editing advice for clearer writing, accuracy and your own voice.</p></article><article><h3><a href="/guides/resize-images-online.html">How to resize images online</a></h3><p>Learn about image dimensions, aspect ratios and formats for websites.</p></article>
+</div>
+</section>
+<section class="seo-content" aria-labelledby="more-tools-heading">
+<h2 id="more-tools-heading">More free online tools</h2>
+<p>Use these dedicated browser-based tools to prepare images for websites, forms and everyday sharing.</p>
+<div class="seo-grid">
+<article><h3><a href="/image-resizer.html">Free Image Resizer</a></h3><p>Resize JPG, PNG and WebP images to exact pixel dimensions while keeping their proportions.</p></article>
+<article><h3><a href="/webp-converter.html">WebP Image Converter</a></h3><p>Convert JPG and PNG images to WebP, or export compatible formats from your browser.</p></article>
+<article><h3><a href="/image-compressor.html">Image Compressor</a></h3><p>Reduce image file size with adjustable quality and output format settings.</p></article>
+<article><h3><a href="/pdf-compressor.html">PDF Tools</a></h3><p>Compress, merge, split, rotate and convert supported PDF documents.</p></article>
 </div>
 </section>
 <section class="seo-content" aria-labelledby="tools-heading">
@@ -173,7 +334,7 @@ const configs={
 };
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));kind=b.dataset.kind;let c=configs[kind];$('dropTitle').textContent=c[0];$('dropSub').textContent=c[1];$('file').accept=c[2];$('file').multiple=kind==='image';$('ico').textContent=c[3];$('qualityField').style.display=kind==='audio'||kind==='video'||kind==='image'||kind==='pdf'?'block':'none';$('audioOptions').style.display=kind==='audio'?'block':'none';$('mediaDownloadField').style.display=(kind==='video'||kind==='audio')?'block':'none';$('mediaUrlLabel').textContent=kind==='video'?'Download video from a direct file link':'Download audio from a direct file link';$('mediaUrl').placeholder=kind==='video'?'https://example.com/video.mp4':'https://example.com/audio.mp3';$('mediaDownloadHint').textContent='';$('formatField').style.display=kind==='image'?'block':'none';$('pdfConvertField').style.display=kind==='pdf'?'block':'none';$('targetField').style.display=kind==='image'?'block':'none';$('quality').value=kind==='pdf'||kind==='video'||kind==='audio'?70:75;$('go').textContent=kind==='pdf'?pdfButtonText():c[5];if(kind==='pdf')$('pdfAction').dispatchEvent(new Event('change'));files=[];$('file').value='';$('queue').textContent='';update()});
 function pdfButtonText(){const v=$('pdfAction').value;return ({compress:'Compress PDF ↗',merge:'Merge PDFs ↗',split:'Split PDF ↗',rotate:'Rotate PDF ↗',jpg:'Convert PDF to JPG ↗',png:'Convert PDF to PNG ↗',text:'PDF to TXT ↗',docx:'PDF to Word ↗',xlsx:'PDF to Excel ↗',pptx:'PDF to PowerPoint ↗',imagepdf:'Images to PDF ↗',docxpdf:'Word to PDF ↗',xlsxpdf:'Excel to PDF ↗',pptxpdf:'PowerPoint to PDF ↗'})[v]}
-$('pdfAction').onchange=()=>{const v=$('pdfAction').value;$('go').textContent=pdfButtonText();$('qualityField').style.display=v==='compress'?'block':'none';$('pdfPagesField').style.display=v==='split'?'block':'none';$('pdfRotateField').style.display=v==='rotate'?'block':'none';$('file').multiple=v==='merge'||v==='imagepdf';const accepts={imagepdf:'image/jpeg,image/png',docxpdf:'.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsxpdf:'.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptxpdf:'.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation'};$('file').accept=accepts[v]||'application/pdf';files=[];$('file').value='';$('queue').textContent='';update();$('dropTitle').textContent=v==='imagepdf'?'Drop JPG / PNG images here':v==='merge'?'Drop two or more PDF files here':v.endsWith('pdf')&&v!=='imagepdf'?`Drop ${v==='docxpdf'?'Word':v==='xlsxpdf'?'Excel':'PowerPoint'} file here`:'Drop your PDF here';$('dropSub').textContent=v==='imagepdf'?'or click to browse · JPG, PNG':v==='merge'?'Select multiple PDF files to combine':v.endsWith('pdf')&&v!=='imagepdf'?'or click to browse · Office document':'or click to browse · PDF documents'};
+$('pdfAction').onchange=()=>{const v=$('pdfAction').value;$('go').textContent=pdfButtonText();$('qualityField').style.display='none';$('pdfPagesField').style.display=v==='split'?'block':'none';$('pdfRotateField').style.display=v==='rotate'?'block':'none';$('file').multiple=v==='merge'||v==='imagepdf';const accepts={imagepdf:'image/jpeg,image/png',docxpdf:'.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsxpdf:'.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptxpdf:'.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation'};$('file').accept=accepts[v]||'application/pdf';files=[];$('file').value='';$('queue').textContent='';update();$('dropTitle').textContent=v==='imagepdf'?'Drop JPG / PNG images here':v==='merge'?'Drop two or more PDF files here':v.endsWith('pdf')&&v!=='imagepdf'?`Drop ${v==='docxpdf'?'Word':v==='xlsxpdf'?'Excel':'PowerPoint'} file here`:'Drop your PDF here';$('dropSub').textContent=v==='imagepdf'?'or click to browse · JPG, PNG':v==='merge'?'Select multiple PDF files to combine':v.endsWith('pdf')&&v!=='imagepdf'?'or click to browse · Office document':'or click to browse · PDF documents'};
 $('downloadMedia').onclick=async()=>{
  const raw=$('mediaUrl').value.trim(),hint=$('mediaDownloadHint'),btn=$('downloadMedia');
  if(!raw){hint.textContent='Paste a direct media file URL first.';return;}
@@ -215,7 +376,7 @@ $('drop').onclick=e=>{if(e.target.tagName!=='INPUT')$('file').click()};$('drop')
 function fmt(n){if(n<1024)return n+' B';if(n<1048576)return(n/1024).toFixed(1)+' KB';if(n<1073741824)return(n/1048576).toFixed(2)+' MB';return(n/1073741824).toFixed(2)+' GB'}
 function downloadBlob(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.textContent='⬇ Download '+name;a.className='download';a.style.display='block';a.style.marginTop='8px';a.rel='noopener';$('links').append(a);a.addEventListener('click',()=>setTimeout(()=>URL.revokeObjectURL(url),60000),{once:true})}
 $('go').onclick=async()=>{ let quality=Number($('quality').value);
- if((kind==='image'||kind==='video'||kind==='audio'||(kind==='pdf'&&$('pdfAction').value==='compress'))&&(!Number.isFinite(quality)||quality<10||quality>95)){ $('hint').textContent='Enter a compression quality from 10 to 95.'; $('quality').focus(); return; }
+ if((kind==='image'||kind==='video'||kind==='audio')&&(!Number.isFinite(quality)||quality<10||quality>95)){ $('hint').textContent='Enter a compression quality from 10 to 95.'; $('quality').focus(); return; }
  $('go').disabled=true;$('hint').textContent='Working…';$('queue').textContent='Processing locally — keep this tab open.';$('links').innerHTML='';let totalIn=files.reduce((a,f)=>a+f.size,0),totalOut=0;
 try{
  for(let f of (kind==='pdf'&&['merge','imagepdf'].includes($('pdfAction').value)?[files[0]]:files)){let blob,name=f.name.replace(/\.[^.]+$/,'');
@@ -225,7 +386,7 @@ try{
    if(action==='imagepdf'){blob=await imagesToPdf(files);name='images-combined.pdf';}
    else if(['docxpdf','xlsxpdf','pptxpdf'].includes(action)){blob=await officeToPdf(f,action);name+='-converted.pdf';}
    else if(action==='merge'){blob=await mergePdfs(files);name='merged.pdf';}
-   else if(action==='compress'){blob=await compressPdf(f,Number($('quality').value)/100);name+='-compressed.pdf';}
+   else if(action==='compress'){blob=await compressPdf(f);name+='-optimized.pdf';}
    else if(action==='split'){const pages=await splitPdf(f,$('pdfPages').value);for(let i=0;i<pages.length;i++){totalOut+=pages[i].blob.size;downloadBlob(pages[i].blob,`${name}-pages-${pages[i].label}.pdf`);}continue;}
    else if(action==='rotate'){blob=await rotatePdf(f,Number($('pdfRotation').value));name+='-rotated.pdf';}
    else if(action==='text'){blob=await pdfToText(f);name+='.txt';}
@@ -277,7 +438,7 @@ async function pdfToOffice(file,format){const textBlob=await pdfToText(file),raw
  if(format==='xlsx'){if(!window.XLSX)throw Error('Excel export library did not load.');const rows=safe.map((line,i)=>[i+1,line]);const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['Line','Extracted PDF text'],...rows]);XLSX.utils.book_append_sheet(wb,ws,'PDF Text');return new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
  if(!window.PptxGenJS)throw Error('PowerPoint export library did not load.');const pptx=new PptxGenJS();pptx.layout='LAYOUT_WIDE';let slide=pptx.addSlide(),y=.35;for(const line of safe){if(y>6.8){slide=pptx.addSlide();y=.35;}slide.addText(line,{x:.45,y,w:12.3,h:.35,fontSize:13,breakLine:false,margin:0,fit:'shrink'});y+=.42;}const data=await pptx.write({outputType:'blob'});return data;
 }
-async function compressPdf(file,q){if(!window.pdfjsLib||!window.PDFLib)throw Error('PDF tools did not load. Check your internet connection and refresh.');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';let data=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data}).promise,out=await PDFLib.PDFDocument.create();for(let n=1;n<=pdf.numPages;n++){let page=await pdf.getPage(n),vp=page.getViewport({scale:Math.min(1.5,1.15)}),canvas=document.createElement('canvas');canvas.width=Math.round(vp.width);canvas.height=Math.round(vp.height);await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;let jpg=await new Promise(r=>canvas.toBlob(r,'image/jpeg',q)),bytes=await jpg.arrayBuffer(),embed=await out.embedJpg(bytes),p=out.addPage([vp.width,vp.height]);p.drawImage(embed,{x:0,y:0,width:vp.width,height:vp.height})}return new Blob([await out.save()],{type:'application/pdf'})}
+async function compressPdf(file){if(!window.PDFLib)throw Error('PDF library did not load. Check your internet connection and refresh.');const {PDFDocument}=PDFLib;const original=await file.arrayBuffer();const doc=await PDFDocument.load(original);const optimized=await doc.save({useObjectStreams:true,addDefaultPage:false,objectsPerTick:50});const output=optimized.byteLength<file.size?optimized:original;return new Blob([output],{type:'application/pdf'});}
 async function compressVideo(file,q){
  if(!window.MediaRecorder)throw Error('This browser does not support MediaRecorder. Try current Chrome or Edge.');
  const video=document.createElement('video'),url=URL.createObjectURL(file);video.src=url;video.muted=false;video.playsInline=true;video.preload='metadata';let audioContext=null;
@@ -320,4 +481,8 @@ async function compressAudio(file,q,format,bitrate){
   return {blob:new Blob([bytes],{type:'audio/wav'}),extension:'wav'};
  } finally {if(ac.state!=='closed')await ac.close();}
 }
-</script></body></html>
+</script><div id="novalyti-processing" aria-live="polite" aria-hidden="true"><div class="nv-loader-card"><div class="nv-space" aria-hidden="true"><div class="nv-sun"></div><div class="nv-orbit o1"><i></i></div><div class="nv-orbit o2"><i></i></div><div class="nv-orbit o3"><i></i></div><div class="nv-orbit o4"><i></i></div></div><p class="nv-loader-title">Your result is on its way</p><p class="nv-loader-sub">Planets are orbiting… please wait while we process your file.</p></div></div>
+<script id="novalyti-processing-script">
+(()=>{const overlay=document.getElementById('novalyti-processing');if(!overlay)return;let activeButton=null;const watched=new Set(['go','run','resize','convert']);const show=button=>{activeButton=button;overlay.classList.add('active');overlay.setAttribute('aria-hidden','false')};const hide=()=>{overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');activeButton=null};document.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||!watched.has(button.id))return;requestAnimationFrame(()=>{if(button.disabled)show(button)})},true);const observer=new MutationObserver(()=>{if(activeButton&&!activeButton.disabled)hide()});observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['disabled']});window.addEventListener('pageshow',hide);})();
+</script>
+</body></html>

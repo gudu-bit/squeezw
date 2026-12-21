@@ -22,10 +22,88 @@
 <style>
 :root{--bg:#f5f9ff;--panel:#fff;--line:#dce7f5;--text:#29232a;--muted:#77717a;--blue:#2563eb;--deep:#1745a3;--pale:#eef5ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}.wrap{max-width:1050px;margin:auto;padding:22px 20px 60px}.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:46px}.logo{font-weight:850;font-size:22px;letter-spacing:-1px}.logo span{color:#f2b705}.pill{border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:99px;color:var(--blue);font-size:13px;font-weight:700;text-decoration:none}.hero{text-align:center;max-width:720px;margin:0 auto 28px}.eyebrow{color:var(--blue);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-2px;margin:10px 0}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);font-size:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 30px #8d426010}.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.mode{border:1px solid var(--line);background:#fff;color:#625b65;padding:10px 14px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.mode.active{background:#fff4c2;border-color:#f2cf55;color:var(--deep)}.labels{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 8px;font-size:13px;font-weight:750}.muted{font-size:12px;color:var(--muted);font-weight:500}.editors{display:grid;grid-template-columns:1fr 1fr;gap:14px}.editor{min-width:0}.editor textarea{width:100%;height:260px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfdff;color:var(--text);font:14px/1.65 system-ui,Segoe UI,sans-serif;outline:none}.editor textarea:focus{border-color:#8eb4f5;box-shadow:0 0 0 3px #dceaff}.editor textarea[readonly]{background:#f8fbff}.uploadbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px;margin:0 0 16px;border:1px dashed #a9c5ed;border-radius:12px;background:#f7faff}.uploadbar strong{display:block;font-size:14px}.uploadbar small{display:block;color:var(--muted);margin-top:3px}.upload-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.file-name{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}.select{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--text);font:inherit;font-size:13px}.primary{border:0;border-radius:10px;padding:12px 20px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer}.primary:hover{background:var(--deep)}.primary:disabled{opacity:.55;cursor:wait}.secondary{border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:#fff;color:var(--deep);font-weight:700;cursor:pointer}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.status{color:var(--muted);font-size:13px;min-height:20px}.note{margin-top:18px;color:var(--muted);font-size:12px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.feature b{display:block;margin-bottom:4px}.feature p{margin:0;color:var(--muted);font-size:13px}.footer{text-align:center;color:#88808a;font-size:12px;margin-top:24px}.back{color:var(--blue);text-decoration:none;font-weight:700}@media(max-width:700px){.wrap{padding:17px 13px 40px}.nav{margin-bottom:34px}.panel{padding:14px}.editors,.features{grid-template-columns:1fr}.editor textarea{height:210px}.hero h1{letter-spacing:-1px}}
+
+/* Novalyti unified dark-glass visual system */
+:root{--bg:#080d1b;--panel:#111c31;--line:rgba(154,178,224,.18);--text:#f4f7ff;--muted:#a8b4ca;--blue:#8b7cff;--deep:#42d6c8;--pale:#182744}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 10% 8%,rgba(83,69,220,.2),transparent 36%),radial-gradient(ellipse at 90% 28%,rgba(30,196,184,.12),transparent 34%),linear-gradient(145deg,#080d1b,#10172a);color:var(--text);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;z-index:-1;pointer-events:none;width:300px;height:300px;left:-160px;top:30%;border-radius:50%;background:#6558ec;filter:blur(95px);opacity:.18;animation:novalytiGlow 14s ease-in-out infinite alternate}
+.wrap{max-width:1050px}
+.nav{margin-bottom:48px}
+.logo{color:#f5f7ff!important;font-size:23px;letter-spacing:-1.2px}
+.logo span{color:#54e0d0!important}
+.nav a,.back,.link{color:#8fe3dc!important}
+.pill{background:rgba(255,255,255,.06);border:1px solid rgba(165,183,232,.2);color:#dce5f9!important;backdrop-filter:blur(14px);transition:.25s}
+.pill:hover,.nav>a:hover{transform:translateY(-2px)}
+.hero{animation:novalytiRise .7s ease both}
+.eyebrow{display:inline-block;color:#aaa1ff;background:rgba(139,124,255,.12);border:1px solid rgba(139,124,255,.28);padding:7px 13px;border-radius:99px;letter-spacing:1.2px}
+.hero h1{font-size:clamp(36px,5.8vw,62px);letter-spacing:-2.3px}
+.hero h1 span,.grad{background:linear-gradient(100deg,#a79bff,#65d9dd,#a6efc5);background-size:200% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:novalytiGradient 7s ease infinite}
+.hero p{color:#aab6ce}
+.panel,.card,.content{background:linear-gradient(145deg,rgba(21,32,56,.96),rgba(14,23,42,.96))!important;border:1px solid rgba(154,178,224,.2)!important;border-radius:20px!important;color:#f2f5ff;box-shadow:0 24px 70px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045);backdrop-filter:blur(16px)}
+.panel{animation:novalytiRise .85s .08s both}
+.card h2,.card h3,.content h2,.panel h2{color:#f2f5ff}
+.card p,.content p,.content li,.card li{color:#aab6ce}
+.card a,.content a{color:#8fe3dc}
+.grid article,.feature,.field,.stat{background:rgba(255,255,255,.045)!important;border:1px solid rgba(154,178,224,.16)!important;border-radius:14px}
+.grid article,.feature{transition:transform .22s,border-color .22s,box-shadow .22s}
+.grid article:hover,.feature:hover{transform:translateY(-4px);border-color:rgba(66,214,200,.55)!important;box-shadow:0 16px 34px rgba(0,0,0,.18)}
+button,.btn,.primary,.cta{background:linear-gradient(110deg,#8272ff,#39cfc2)!important;color:#071321!important;border:0!important;border-radius:12px!important;font-weight:800;box-shadow:0 8px 24px rgba(100,118,255,.18);transition:transform .2s,box-shadow .2s,filter .2s}
+button:hover,.btn:hover,.primary:hover,.cta:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 13px 30px rgba(100,118,255,.26)}
+button:disabled{opacity:.48}
+.mode,.tab,.secondary,.select{background:rgba(255,255,255,.05)!important;color:#dce5f9!important;border:1px solid rgba(154,178,224,.2)!important}
+.mode.active,.tab.active{background:linear-gradient(120deg,rgba(139,124,255,.26),rgba(66,214,200,.13))!important;border-color:rgba(139,124,255,.65)!important;color:#fff!important}
+.drop,.uploadbar{background:linear-gradient(135deg,rgba(139,124,255,.08),rgba(66,214,200,.045))!important;border:1.5px dashed rgba(127,158,231,.55)!important;border-radius:16px!important;transition:.25s}
+.drop:hover,.uploadbar:hover{border-color:#62ddd2!important;transform:translateY(-2px)}
+input,select,textarea,.editor textarea,.field input,.field select{background:#0b1426!important;color:#f2f5ff!important;border:1px solid rgba(154,178,224,.22)!important;border-radius:10px}
+input::placeholder,textarea::placeholder{color:#7f8da8!important}
+input:focus,select:focus,textarea:focus,.editor textarea:focus{outline:2px solid rgba(139,124,255,.4)!important;border-color:#9387ff!important}
+.editor textarea[readonly]{background:#101c31!important}
+.labels,.muted,.status,.note,.hint,.footer,.file-name{color:#9baac5!important}
+.faq details,.seo-content details{border-color:rgba(154,178,224,.16)!important}
+.faq summary,.seo-content summary{color:#edf2ff}
+.footer{color:#8998b2!important}
+@keyframes novalytiRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes novalytiGradient{0%,100%{background-position:0% center}50%{background-position:100% center}}
+@keyframes novalytiGlow{from{transform:translateY(-20px)}to{transform:translate(40px,35px)}}
+@media(max-width:700px){.wrap{padding-left:14px;padding-right:14px}.nav{margin-bottom:34px}.hero h1{letter-spacing:-1.4px}.panel,.card,.content{padding:16px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 <script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
+<style>
+/* Deep-space starfield background */
+.novalyti-stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.88;background-image:
+radial-gradient(1px 1px at 4% 12%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 12% 68%,#dce8ff 99%,transparent 100%),radial-gradient(2px 2px at 18% 28%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 23% 86%,#c8d8ff 99%,transparent 100%),radial-gradient(1px 1px at 29% 47%,#fff 99%,transparent 100%),radial-gradient(2px 2px at 35% 16%,#e6edff 99%,transparent 100%),radial-gradient(1px 1px at 41% 72%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 47% 35%,#d7e2ff 99%,transparent 100%),radial-gradient(2px 2px at 53% 91%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 59% 22%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 65% 59%,#cbd9ff 99%,transparent 100%),radial-gradient(2px 2px at 71% 9%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 77% 78%,#e4eaff 99%,transparent 100%),radial-gradient(1px 1px at 83% 39%,#fff 99%,transparent 100%),radial-gradient(2px 2px at 89% 67%,#dce7ff 99%,transparent 100%),radial-gradient(1px 1px at 96% 18%,#fff 99%,transparent 100%);
+animation:starDrift 32s linear infinite alternate}
+.novalyti-stars:after{content:"";position:absolute;inset:-20%;opacity:.65;background-image:
+radial-gradient(1px 1px at 7% 31%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 15% 91%,#dce8ff 99%,transparent 100%),radial-gradient(2px 2px at 21% 56%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 32% 7%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 38% 82%,#cbd9ff 99%,transparent 100%),radial-gradient(2px 2px at 44% 44%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 56% 13%,#dce8ff 99%,transparent 100%),radial-gradient(1px 1px at 62% 76%,#fff 99%,transparent 100%),radial-gradient(2px 2px at 69% 48%,#fff 99%,transparent 100%),radial-gradient(1px 1px at 74% 25%,#dce8ff 99%,transparent 100%),radial-gradient(1px 1px at 81% 93%,#fff 99%,transparent 100%),radial-gradient(2px 2px at 87% 12%,#eaf0ff 99%,transparent 100%),radial-gradient(1px 1px at 94% 54%,#fff 99%,transparent 100%);
+animation:starTwinkle 5s ease-in-out infinite alternate}
+body>*:not(.novalyti-stars){position:relative;z-index:1}
+@keyframes starTwinkle{0%{opacity:.25;transform:translateY(0)}100%{opacity:.9;transform:translateY(-8px)}}
+@keyframes starDrift{from{transform:translateY(0)}to{transform:translateY(-16px)}}
+@media(prefers-reduced-motion:reduce){.novalyti-stars,.novalyti-stars:after{animation:none!important}}
+</style>
+<style id="novalyti-orbit-loader-style">
+#novalyti-processing{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(4,28,92,.94);backdrop-filter:blur(9px);color:#fff;font-family:inherit}
+#novalyti-processing.active{display:flex}
+.nv-loader-card{width:min(90vw,440px);padding:34px 24px 28px;text-align:center;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:radial-gradient(ellipse at center,rgba(18,74,180,.88),rgba(3,17,62,.98) 72%);box-shadow:0 20px 80px #000}
+.nv-space{position:relative;width:250px;height:190px;margin:0 auto 18px;overflow:hidden}
+.nv-sun{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9b0,#ffbd24 38%,#ff6b00 72%);box-shadow:0 0 18px 7px #ff9d24,0 0 48px 15px rgba(255,123,0,.42)}
+.nv-orbit{position:absolute;left:50%;top:50%;border:1px solid rgba(130,183,255,.5);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg)}
+.nv-orbit i{position:absolute;left:50%;top:0;width:9px;height:9px;margin:-4px;border-radius:50%;background:linear-gradient(135deg,#b8f2ff,#287bff);box-shadow:0 0 12px #64baff}
+.nv-orbit.o1{width:76px;height:38px;animation:nv-orbit 18s linear infinite}
+.nv-orbit.o2{width:126px;height:66px;animation:nv-orbit 27s linear infinite}
+.nv-orbit.o3{width:184px;height:98px;animation:nv-orbit 36s linear infinite}
+.nv-orbit.o4{width:238px;height:132px;animation:nv-orbit 48s linear infinite}
+.nv-orbit.o2 i{background:#e7a85a}.nv-orbit.o3 i{width:12px;height:12px;margin:-6px;background:linear-gradient(135deg,#a8efff,#1687ff)}.nv-orbit.o4 i{width:15px;height:15px;margin:-7px;background:linear-gradient(135deg,#fff1b5,#d39a48)}
+@keyframes nv-orbit{from{transform:translate(-50%,-50%) rotate(-18deg)}to{transform:translate(-50%,-50%) rotate(342deg)}}
+.nv-loader-title{font-size:18px;font-weight:750;letter-spacing:.02em;margin:0 0 8px}
+.nv-loader-sub{font-size:13px;opacity:.7;margin:0}
+@media(prefers-reduced-motion:reduce){.nv-orbit{animation:none!important}}
+</style>
 </head>
-<body><main class="wrap">
+<body><div class="novalyti-stars" aria-hidden="true"></div><main class="wrap">
 <header class="nav"><a class="logo" href="/" style="text-decoration:none;color:inherit">◈ NOVALYTI<span>.</span></a><a class="pill" href="/">← All file tools</a></header>
 <section class="hero"><div class="eyebrow">Free online writing assistant</div><h1>Free AI Text Humanizer &amp; <span>Writing Assistant</span></h1><p>Humanize AI text online by making stiff or repetitive writing sound more natural. You can also paraphrase, correct grammar, simplify sentences, summarize text and change tone.</p></section>
 <section class="card" style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0">
@@ -99,7 +177,63 @@ $('fileInput').addEventListener('change',async(event)=>{
 $('clear').onclick=()=>{$('source').value='';$('output').value='';$('count').textContent='0 / 12,000 characters';$('outCount').textContent='Your result appears here';$('status').textContent='Text cleared.';$('source').focus();};
 $('copy').onclick=async()=>{if(!$('output').value){$('status').textContent='There is no result to copy yet.';return;}try{await navigator.clipboard.writeText($('output').value);$('status').textContent='Copied to clipboard.';}catch(e){$('output').select();document.execCommand('copy');$('status').textContent='Copied.';}};
 $('replace').onclick=()=>{if($('output').value){$('source').value=$('output').value;$('count').textContent=$('source').value.length.toLocaleString()+' / 12,000 characters';$('status').textContent='Result moved to the input box.';}};
-$('downloadPdf').onclick=()=>{const text=$('output').value.trim();if(!text){$('status').textContent='Generate a result before creating a PDF.';return;}const win=window.open('','_blank');if(!win){$('status').textContent='Allow pop-ups in your browser to create the PDF.';return;}win.document.open();win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Novalyti AI Writer</title><style>body{font:15px/1.7 Arial,sans-serif;color:#222;padding:40px;max-width:850px;margin:auto}h1{font-size:22px;color:#1745a3;border-bottom:1px solid #ddd;padding-bottom:12px}pre{white-space:pre-wrap;overflow-wrap:break-word;font:inherit}@page{margin:18mm}</style></head><body><h1>Novalyti — Improved Text</h1><pre id="pdfText"></pre><div class="legal-links" style="margin-top:14px;padding-top:12px;border-top:1px solid #e5eaf2;display:flex;gap:14px;flex-wrap:wrap;font-size:14px"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/contact.html">Contact</a></div>
+$('downloadPdf').onclick=()=>{const text=$('output').value.trim();if(!text){$('status').textContent='Generate a result before creating a PDF.';return;}const win=window.open('','_blank');if(!win){$('status').textContent='Allow pop-ups in your browser to create the PDF.';return;}win.document.open();win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Novalyti AI Writer</title><style>body{font:15px/1.7 Arial,sans-serif;color:#222;padding:40px;max-width:850px;margin:auto}h1{font-size:22px;color:#1745a3;border-bottom:1px solid #ddd;padding-bottom:12px}pre{white-space:pre-wrap;overflow-wrap:break-word;font:inherit}@page{margin:18mm}
+/* User-requested pure black galaxy with brighter, larger stars */
+html,body{background:#000!important;background-image:none!important}
+body:before{display:none!important;content:none!important}
+.novalyti-stars{background-color:#000!important;opacity:1!important;background-image:
+radial-gradient(3px 3px at 5% 13%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 11% 71%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 18% 29%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 24% 88%,#dce8ff 99%,transparent 100%),
+radial-gradient(3px 3px at 30% 48%,#fff 99%,transparent 100%),
+radial-gradient(5px 5px at 36% 16%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 42% 73%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 48% 36%,#e5edff 99%,transparent 100%),
+radial-gradient(4px 4px at 54% 91%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 60% 22%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 66% 59%,#dce8ff 99%,transparent 100%),
+radial-gradient(5px 5px at 72% 9%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 78% 79%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 84% 40%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 90% 68%,#eaf0ff 99%,transparent 100%),
+radial-gradient(2px 2px at 96% 18%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 2% 44%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 8% 95%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 15% 5%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 21% 61%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 27% 21%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 33% 97%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 40% 4%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 46% 58%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 52% 27%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 58% 82%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 64% 7%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 70% 46%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 76% 97%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 82% 25%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 88% 87%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 94% 52%,#fff 99%,transparent 100%)!important}
+.novalyti-stars:after{opacity:.95!important;background-image:
+radial-gradient(2px 2px at 7% 31%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 15% 91%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 21% 56%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 32% 7%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 38% 82%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 44% 44%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 56% 13%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 62% 76%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 69% 48%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 74% 25%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 81% 93%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 87% 12%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 94% 54%,#fff 99%,transparent 100%)!important}
+
+</style></head><body><h1>Novalyti — Improved Text</h1><pre id="pdfText"></pre><div class="legal-links" style="margin-top:14px;padding-top:12px;border-top:1px solid #e5eaf2;display:flex;gap:14px;flex-wrap:wrap;font-size:14px"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/contact.html">Contact</a></div>
+<div id="novalyti-processing" aria-live="polite" aria-hidden="true"><div class="nv-loader-card"><div class="nv-space" aria-hidden="true"><div class="nv-sun"></div><div class="nv-orbit o1"><i></i></div><div class="nv-orbit o2"><i></i></div><div class="nv-orbit o3"><i></i></div><div class="nv-orbit o4"><i></i></div></div><p class="nv-loader-title">Your result is on its way</p><p class="nv-loader-sub">Planets are orbiting… please wait while we process your file.</p></div></div>
+<script id="novalyti-processing-script">
+(()=>{const overlay=document.getElementById('novalyti-processing');if(!overlay)return;let activeButton=null;const watched=new Set(['go','run','resize','convert']);const show=button=>{activeButton=button;overlay.classList.add('active');overlay.setAttribute('aria-hidden','false')};const hide=()=>{overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');activeButton=null};document.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||!watched.has(button.id))return;requestAnimationFrame(()=>{if(button.disabled)show(button)})},true);const observer=new MutationObserver(()=>{if(activeButton&&!activeButton.disabled)hide()});observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['disabled']});window.addEventListener('pageshow',hide);})();
+</script>
 </body></html>');win.document.close();win.document.getElementById('pdfText').textContent=text;win.focus();win.print();$('status').textContent='In the print window, choose “Save as PDF”.';};
 $('run').onclick=async()=>{const text=$('source').value.trim();if(!text){$('status').textContent='Please enter some text first.';$('source').focus();return;}if(busy)return;busy=true;$('run').disabled=true;$('run').textContent='Working…';$('status').textContent='AI is improving your text…';$('output').value='';try{const response=await fetch('/api/rewrite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,mode,tone:$('tone').value,language:$('language').value})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'The request could not be completed. Please try again.');if(!data.result)throw new Error('The AI returned an empty result. Please try again.');$('output').value=data.result;$('outCount').textContent=data.result.length.toLocaleString()+' characters';$('status').textContent='Done. Please review the result.';}catch(error){$('status').textContent=error.message;}finally{busy=false;$('run').disabled=false;$('run').textContent='✦ '+modeNames[mode];}};
 </script>
