@@ -120,6 +120,7 @@ body{background:var(--bg);color:var(--text)}
   <button class="toolcard" type="button" data-kind="pdf" data-action="watermark" data-category="pdf" data-search="watermark stamp text pdf"><span class="toolicon">◇</span><span><b>Watermark PDF</b><small>Add a text watermark to every page.</small></span></button>
   <button class="toolcard" type="button" data-kind="pdf" data-action="pagenumbers" data-category="pdf" data-search="add page numbers pdf number pages"><span class="toolicon">#</span><span><b>Page Numbers</b><small>Add page numbers to your document.</small></span></button>
   <button class="toolcard" type="button" data-kind="pdf" data-action="sign" data-category="pdf" data-search="sign pdf signature type name"><span class="toolicon">✍</span><span><b>Visual PDF Signature</b><small>Place a typed name on each page.</small></span></button>
+  <button class="toolcard" type="button" data-kind="pdf" data-action="ocr" data-category="pdf" data-search="ocr scanned pdf image to text recognize characters"><span class="toolicon">Aa</span><span><b>OCR PDF</b><small>Recognize text in scanned pages.</small></span></button>
   <button class="toolcard" type="button" data-kind="pdf" data-action="docx" data-category="pdf" data-search="pdf to word docx text"><span class="toolicon">W</span><span><b>PDF to Word</b><small>Extract selectable text to DOCX.</small></span></button>
   <button class="toolcard" type="button" data-kind="pdf" data-action="xlsx" data-category="pdf" data-search="pdf to excel xlsx text spreadsheet"><span class="toolicon">▦</span><span><b>PDF to Excel</b><small>Export selectable text to XLSX.</small></span></button>
   <button class="toolcard" type="button" data-kind="pdf" data-action="pptx" data-category="pdf" data-search="pdf to powerpoint pptx slides"><span class="toolicon">▣</span><span><b>PDF to PowerPoint</b><small>Export selectable text to slides.</small></span></button>
@@ -175,6 +176,7 @@ body{background:var(--bg);color:var(--text)}
   <option value="watermark">Add PDF watermark</option>
   <option value="pagenumbers">Add PDF page numbers</option>
   <option value="sign">Add a visual signature</option>
+  <option value="ocr">OCR scanned PDF to text</option>
   <option value="jpg">Convert PDF pages to JPG</option>
   <option value="png">Convert PDF pages to PNG</option>
   <option value="text">PDF to TXT</option>
@@ -190,6 +192,7 @@ body{background:var(--bg);color:var(--text)}
   <div class="field" id="pdfPagesField" style="display:none"><label>Page range (for split)</label><input id="pdfPages" type="text" placeholder="Example: 1-3,5 (blank = all pages)"></div>
   <div class="field" id="pdfRotateField" style="display:none"><label>Rotation angle</label><select id="pdfRotation"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select></div>
   <div class="field" id="pdfTextField" style="display:none"><label id="pdfTextLabel">Text</label><input id="pdfText" type="text" maxlength="100" placeholder="Enter text"></div>
+  <div class="field" id="pdfOcrField" style="display:none"><label>Document language for OCR</label><select id="pdfOcrLanguage"><option value="eng">English</option><option value="hin">Hindi</option><option value="spa">Spanish</option><option value="por">Portuguese</option><option value="fra">French</option><option value="deu">German</option><option value="ara">Arabic</option><option value="jpn">Japanese</option><option value="kor">Korean</option><option value="chi_sim">Chinese (Simplified)</option><option value="ind">Indonesian</option></select></div>
  </div>
  <div class="target-note">PDF to Word / Excel / PowerPoint exports extracted text; it does not preserve original layout, tables, or images. PDF compression rebuilds pages as images, so searchable text and vector content are not retained. Scanned PDFs need OCR for text extraction.</div>
 </div>
@@ -253,6 +256,7 @@ body{background:var(--bg);color:var(--text)}
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -267,9 +271,9 @@ const configs={
  audio:['Drop your audio here','or click to browse · MP3, WAV, M4A, OGG (browser support varies)','audio/*','♫','70%','Compress audio ↗']
 };
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));kind=b.dataset.kind;let c=configs[kind];$('dropTitle').textContent=c[0];$('dropSub').textContent=c[1];$('file').accept=c[2];$('file').multiple=kind==='image';$('ico').textContent=c[3];$('qualityField').style.display=kind==='audio'||kind==='video'||kind==='image'||kind==='pdf'?'block':'none';$('audioOptions').style.display=kind==='audio'?'block':'none';$('mediaDownloadField').style.display=(kind==='video'||kind==='audio')?'block':'none';$('mediaUrlLabel').textContent=kind==='video'?'Download video from a direct file link':'Download audio from a direct file link';$('mediaUrl').placeholder=kind==='video'?'https://example.com/video.mp4':'https://example.com/audio.mp3';$('mediaDownloadHint').textContent='';$('formatField').style.display=kind==='image'?'block':'none';$('pdfConvertField').style.display=kind==='pdf'?'block':'none';$('targetField').style.display=kind==='image'?'block':'none';$('quality').value=kind==='pdf'||kind==='video'||kind==='audio'?70:75;$('go').textContent=kind==='pdf'?pdfButtonText():c[5];if(kind==='pdf')$('pdfAction').dispatchEvent(new Event('change'));files=[];$('file').value='';$('queue').textContent='';update()});
-function pdfButtonText(){const v=$('pdfAction').value;return ({compress:'Compress PDF ↗',merge:'Merge PDFs ↗',split:'Split PDF ↗',rotate:'Rotate PDF ↗',organize:'Reorder pages ↗',delete:'Delete pages ↗',watermark:'Add watermark ↗',pagenumbers:'Add page numbers ↗',sign:'Add signature ↗',jpg:'Convert PDF to JPG ↗',png:'Convert PDF to PNG ↗',text:'PDF to TXT ↗',docx:'PDF to Word ↗',xlsx:'PDF to Excel ↗',pptx:'PDF to PowerPoint ↗',imagepdf:'Images to PDF ↗',docxpdf:'Word to PDF ↗',xlsxpdf:'Excel to PDF ↗',pptxpdf:'PowerPoint to PDF ↗'})[v]}
+function pdfButtonText(){const v=$('pdfAction').value;return ({compress:'Compress PDF ↗',merge:'Merge PDFs ↗',split:'Split PDF ↗',rotate:'Rotate PDF ↗',organize:'Reorder pages ↗',delete:'Delete pages ↗',watermark:'Add watermark ↗',pagenumbers:'Add page numbers ↗',sign:'Add signature ↗',ocr:'Recognize PDF text ↗',jpg:'Convert PDF to JPG ↗',png:'Convert PDF to PNG ↗',text:'PDF to TXT ↗',docx:'PDF to Word ↗',xlsx:'PDF to Excel ↗',pptx:'PDF to PowerPoint ↗',imagepdf:'Images to PDF ↗',docxpdf:'Word to PDF ↗',xlsxpdf:'Excel to PDF ↗',pptxpdf:'PowerPoint to PDF ↗'})[v]}
 $('pdfAction').onchange=()=>{const v=$('pdfAction').value;$('go').textContent=pdfButtonText();$('qualityField').style.display=v==='compress'?'block':'none';$('pdfPagesField').style.display=v==='split'?'block':'none';$('pdfRotateField').style.display=v==='rotate'?'block':'none';
- $('pdfTextField').style.display=['watermark','sign'].includes(v)?'block':'none';
+ $('pdfTextField').style.display=['watermark','sign'].includes(v)?'block':'none';$('pdfOcrField').style.display=v==='ocr'?'block':'none';
  $('pdfTextLabel').textContent=v==='watermark'?'Watermark text':'Type your signature name';
  $('pdfText').placeholder=v==='watermark'?'e.g. CONFIDENTIAL':'Your full name';
  $('pdfPagesField').style.display=['split','organize','delete'].includes(v)?'block':'none';
@@ -333,6 +337,7 @@ try{
    else if(action==='organize'){blob=await reorderPdf(f,$('pdfPages').value);name+='-reordered.pdf';}
    else if(action==='delete'){blob=await deletePdfPages(f,$('pdfPages').value);name+='-pages-deleted.pdf';}
    else if(['watermark','pagenumbers','sign'].includes(action)){blob=await addPdfText(f,action,$('pdfText').value);name+=action==='watermark'?'-watermarked.pdf':action==='sign'?'-signed-visually.pdf':'-numbered.pdf';}
+   else if(action==='ocr'){blob=await ocrPdf(f,$('pdfOcrLanguage').value);name+='-ocr.txt';}
    else if(action==='text'){blob=await pdfToText(f);name+='.txt';}
    else if(['docx','xlsx','pptx'].includes(action)){blob=await pdfToOffice(f,action);name+=({docx:'.docx',xlsx:'.xlsx',pptx:'.pptx'})[action];}
    else {const outputs=await pdfToImages(f,action);for(let i=0;i<outputs.length;i++){totalOut+=outputs[i].blob.size;downloadBlob(outputs[i].blob,`${name}-page-${i+1}.${action}`);}continue;}
@@ -386,6 +391,26 @@ async function deletePdfPages(file,raw){
  if(!keep.length)throw Error('You cannot delete every page. Keep at least one page.');
  const out=await PDFDocument.create(),pages=await out.copyPages(src,keep);pages.forEach(p=>out.addPage(p));
  return new Blob([await out.save()],{type:'application/pdf'});
+}
+async function ocrPdf(file,language){
+ if(!window.Tesseract)throw Error('OCR library did not load. Check your internet connection and refresh.');
+ if(!window.pdfjsLib)throw Error('PDF renderer did not load.');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+ const worker=await Tesseract.createWorker(language);
+ const pages=[];
+ try{
+  for(let n=1;n<=pdf.numPages;n++){
+   $('queue').textContent='Reading page '+n+' of '+pdf.numPages+' with OCR…';
+   const page=await pdf.getPage(n),viewport=page.getViewport({scale:1.5}),canvas=document.createElement('canvas');
+   canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+   await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+   const result=await worker.recognize(canvas);
+   pages.push('--- Page '+n+' ---\n'+(result.data.text||''));
+   canvas.width=0;canvas.height=0;
+  }
+ } finally {await worker.terminate();}
+ return new Blob([pages.join('\n\n')],{type:'text/plain;charset=utf-8'});
 }
 async function addPdfText(file,mode,text){
  const {PDFDocument,StandardFonts,rgb,degrees}=getPdfLib(),doc=await PDFDocument.load(await file.arrayBuffer());
@@ -486,7 +511,7 @@ async function compressAudio(file,q,format,bitrate){
 
 // Allow SEO landing-page buttons to open the exact conversion mode in the tool panel.
 const requestedTool = new URLSearchParams(window.location.search).get('tool');
-const requestedPdfAction = ({'organize-pdf':'organize','delete-pdf-pages':'delete','pdf-watermark':'watermark','add-page-numbers':'pagenumbers','sign-pdf':'sign','image-to-pdf':'imagepdf','jpg-to-pdf':'imagepdf','pdf-to-jpg':'jpg','pdf-to-photo':'jpg','pdf-to-image':'jpg','pdf-to-png':'png','compress-pdf':'compress','merge-pdf':'merge','split-pdf':'split','rotate-pdf':'rotate','organize-pdf':'organize','delete-pdf-pages':'delete','pdf-watermark':'watermark','add-page-numbers':'pagenumbers','sign-pdf':'sign','pdf-to-word':'docx','pdf-to-excel':'xlsx','pdf-to-powerpoint':'pptx'}[requestedTool]);
+const requestedPdfAction = ({'organize-pdf':'organize','delete-pdf-pages':'delete','pdf-watermark':'watermark','add-page-numbers':'pagenumbers','sign-pdf':'sign','image-to-pdf':'imagepdf','jpg-to-pdf':'imagepdf','pdf-to-jpg':'jpg','pdf-to-photo':'jpg','pdf-to-image':'jpg','pdf-to-png':'png','compress-pdf':'compress','merge-pdf':'merge','split-pdf':'split','rotate-pdf':'rotate','organize-pdf':'organize','delete-pdf-pages':'delete','pdf-watermark':'watermark','add-page-numbers':'pagenumbers','sign-pdf':'sign','ocr-pdf':'ocr','pdf-to-word':'docx','pdf-to-excel':'xlsx','pdf-to-powerpoint':'pptx'}[requestedTool]);
 if (requestedPdfAction) {
   document.getElementById('tool').hidden = false;
   document.getElementById('workspaceTitle').hidden = false;
