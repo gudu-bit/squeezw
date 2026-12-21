@@ -437,7 +437,7 @@ async function compressAudio(file,q,format,bitrate){
 
 // Allow SEO landing-page buttons to open the exact conversion mode in the tool panel.
 const requestedTool = new URLSearchParams(window.location.search).get('tool');
-const requestedPdfAction = {'image-to-pdf':'imagepdf','pdf-to-jpg':'jpg','pdf-to-png':'png'}[requestedTool];
+const requestedPdfAction = ({'image-to-pdf':'imagepdf','jpg-to-pdf':'imagepdf','pdf-to-jpg':'jpg','pdf-to-photo':'jpg','pdf-to-image':'jpg','pdf-to-png':'png','compress-pdf':'compress','merge-pdf':'merge','split-pdf':'split','rotate-pdf':'rotate','pdf-to-word':'docx','pdf-to-excel':'xlsx','pdf-to-powerpoint':'pptx'}[requestedTool]);
 if (requestedPdfAction) {
   document.getElementById('tool').hidden = false;
   document.getElementById('workspaceTitle').hidden = false;
