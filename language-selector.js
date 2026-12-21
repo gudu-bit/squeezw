@@ -34,7 +34,7 @@
 
   // Automatically open a translated landing page for visitors whose browser language is supported.
   // Only redirect the homepage and the three main tool entry pages; never interrupt guide URLs.
-  if (isEnglishLanding && current !== "en") {
+  if (isEnglishLanding && current !== "en" && !new URLSearchParams(window.location.search).has("tool")) {
     var destination = "/" + current + "/" + page;
     if (window.location.pathname !== destination) {
       window.location.replace(destination);
