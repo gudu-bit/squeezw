@@ -125,6 +125,7 @@ body{background:var(--bg);color:var(--text)}
   <button class="toolcard" type="button" data-kind="pdf" data-action="xlsx" data-category="pdf" data-search="pdf to excel xlsx text spreadsheet"><span class="toolicon">▦</span><span><b>PDF to Excel</b><small>Export selectable text to XLSX.</small></span></button>
   <button class="toolcard" type="button" data-kind="pdf" data-action="pptx" data-category="pdf" data-search="pdf to powerpoint pptx slides"><span class="toolicon">▣</span><span><b>PDF to PowerPoint</b><small>Export selectable text to slides.</small></span></button>
   <button class="toolcard" type="button" data-kind="image" data-category="image" data-search="compress image jpg jpeg png webp resize"><span class="toolicon">▧</span><span><b>Compress Image</b><small>Reduce JPG, PNG and WebP size.</small></span></button>
+  <button class="toolcard" type="button" data-kind="image" data-image-action="remove-watermark" data-category="image" data-search="remove erase watermark from photo image picture"><span class="toolicon">✧</span><span><b>Remove Image Watermark</b><small>Brush over a small watermark on your own image.</small></span></button>
   <button class="toolcard" type="button" data-kind="video" data-category="media" data-search="compress video mp4 webm"><span class="toolicon">▶</span><span><b>Compress Video</b><small>Reduce video size in supported browsers.</small></span></button>
   <button class="toolcard" type="button" data-kind="audio" data-category="media" data-search="compress audio mp3 wav convert"><span class="toolicon">♫</span><span><b>Compress Audio</b><small>Convert audio to MP3 or WAV.</small></span></button>
   <a class="toolcard" href="/ai-writer.html" data-category="writing" data-search="ai writer humanize paraphrase grammar summarize"><span class="toolicon">✦</span><span><b>AI Writer</b><small>Rewrite, improve and summarize text.</small></span></a>
@@ -137,6 +138,12 @@ body{background:var(--bg);color:var(--text)}
 <div class="workspace-title" id="workspaceTitle" hidden><h2 id="workspaceHeading">Your tool</h2><button class="back-tools" id="backTools" type="button">← All tools</button></div>
 <section class="panel" id="tool" hidden>
 <div class="tabs" role="tablist"><button class="tab active" data-kind="image">▧ Images</button><button class="tab" data-kind="pdf">▤ PDF</button><button class="tab" data-kind="video">▶ Video</button><button class="tab" data-kind="audio">♫ Audio</button></div>
+<div id="imageEraseEditor" style="display:none;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff">
+ <b>Brush over the watermark</b><p class="target-note">Select a single image, then paint over the watermark area. Small marks on simple backgrounds work best. Keep a copy of the original.</p>
+ <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0"><label for="eraseBrush">Brush size</label><input id="eraseBrush" type="range" min="8" max="100" value="32"><button type="button" class="back-tools" id="clearEraseMask">Clear brush</button></div>
+ <canvas id="eraseCanvas" style="display:block;max-width:100%;height:auto;max-height:520px;margin:auto;border:1px solid #e5e7eb;touch-action:none;cursor:crosshair"></canvas>
+ <div class="target-note">The result is an approximation made from nearby pixels. Complex backgrounds, large marks and repeated patterns may leave visible artifacts.</div>
+</div>
 <label class="drop" id="drop"><div class="uploadicon" id="ico">⇧</div><strong id="dropTitle">Drop your images here</strong><small id="dropSub">or click to browse · JPG, PNG, WebP</small><input id="file" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
 <div class="controls">
  <div class="field" id="qualityField"><label><span>Compression quality (%)</span><span class="hint">Enter 10–95</span></label><input id="quality" type="number" min="10" max="95" step="1" value="75" inputmode="numeric" aria-label="Compression quality percentage"></div>
@@ -172,6 +179,7 @@ body{background:var(--bg);color:var(--text)}
   <option value="organize">Reorder PDF pages</option>
   <option value="delete">Delete PDF pages</option>
   <option value="watermark">Add PDF watermark</option>
+  <option value="removestamps">Remove PDF annotations / stamps</option>
   <option value="pagenumbers">Add PDF page numbers</option>
   <option value="sign">Add a visual signature</option>
   <option value="ocr">OCR scanned PDF to text</option>
@@ -189,6 +197,7 @@ body{background:var(--bg);color:var(--text)}
  <div class="controls" style="margin-top:10px">
   <div class="field" id="pdfPagesField" style="display:none"><label>Page range (for split)</label><input id="pdfPages" type="text" placeholder="Example: 1-3,5 (blank = all pages)"></div>
   <div class="field" id="pdfRotateField" style="display:none"><label>Rotation angle</label><select id="pdfRotation"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select></div>
+  <div class="field" id="pdfRemoveNote" style="display:none"><b>PDF watermark removal limits</b><div class="target-note">This removes annotation objects and stamps stored separately in the PDF. It cannot reliably identify or remove a watermark flattened into page text or images.</div></div>
   <div class="field" id="pdfTextField" style="display:none"><label id="pdfTextLabel">Text</label><input id="pdfText" type="text" maxlength="100" placeholder="Enter text"></div>
   <div class="field" id="pdfOcrField" style="display:none"><label>Document language for OCR</label><select id="pdfOcrLanguage"><option value="eng">English</option><option value="hin">Hindi</option><option value="spa">Spanish</option><option value="por">Portuguese</option><option value="fra">French</option><option value="deu">German</option><option value="ara">Arabic</option><option value="jpn">Japanese</option><option value="kor">Korean</option><option value="chi_sim">Chinese (Simplified)</option><option value="ind">Indonesian</option></select></div>
  </div>
@@ -269,9 +278,9 @@ const configs={
  audio:['Drop your audio here','or click to browse · MP3, WAV, M4A, OGG (browser support varies)','audio/*','♫','70%','Compress audio ↗']
 };
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));kind=b.dataset.kind;let c=configs[kind];$('dropTitle').textContent=c[0];$('dropSub').textContent=c[1];$('file').accept=c[2];$('file').multiple=kind==='image';$('ico').textContent=c[3];$('qualityField').style.display=kind==='audio'||kind==='video'||kind==='image'||kind==='pdf'?'block':'none';$('audioOptions').style.display=kind==='audio'?'block':'none';$('mediaDownloadField').style.display=(kind==='video'||kind==='audio')?'block':'none';$('mediaUrlLabel').textContent=kind==='video'?'Download video from a direct file link':'Download audio from a direct file link';$('mediaUrl').placeholder=kind==='video'?'https://example.com/video.mp4':'https://example.com/audio.mp3';$('mediaDownloadHint').textContent='';$('formatField').style.display=kind==='image'?'block':'none';$('pdfConvertField').style.display=kind==='pdf'?'block':'none';$('targetField').style.display=kind==='image'?'block':'none';$('quality').value=kind==='pdf'||kind==='video'||kind==='audio'?70:75;$('go').textContent=kind==='pdf'?pdfButtonText():c[5];if(kind==='pdf')$('pdfAction').dispatchEvent(new Event('change'));files=[];$('file').value='';$('queue').textContent='';update()});
-function pdfButtonText(){const v=$('pdfAction').value;return ({compress:'Compress PDF ↗',merge:'Merge PDFs ↗',split:'Split PDF ↗',rotate:'Rotate PDF ↗',organize:'Reorder pages ↗',delete:'Delete pages ↗',watermark:'Add watermark ↗',pagenumbers:'Add page numbers ↗',sign:'Add signature ↗',ocr:'Recognize PDF text ↗',jpg:'Convert PDF to JPG ↗',png:'Convert PDF to PNG ↗',text:'PDF to TXT ↗',docx:'PDF to Word ↗',xlsx:'PDF to Excel ↗',pptx:'PDF to PowerPoint ↗',imagepdf:'Images to PDF ↗',docxpdf:'Word to PDF ↗',xlsxpdf:'Excel to PDF ↗',pptxpdf:'PowerPoint to PDF ↗'})[v]}
+function pdfButtonText(){const v=$('pdfAction').value;return ({compress:'Compress PDF ↗',merge:'Merge PDFs ↗',split:'Split PDF ↗',rotate:'Rotate PDF ↗',organize:'Reorder pages ↗',delete:'Delete pages ↗',watermark:'Add watermark ↗',pagenumbers:'Add page numbers ↗',sign:'Add signature ↗',removestamps:'Remove PDF annotations ↗',ocr:'Recognize PDF text ↗',jpg:'Convert PDF to JPG ↗',png:'Convert PDF to PNG ↗',text:'PDF to TXT ↗',docx:'PDF to Word ↗',xlsx:'PDF to Excel ↗',pptx:'PDF to PowerPoint ↗',imagepdf:'Images to PDF ↗',docxpdf:'Word to PDF ↗',xlsxpdf:'Excel to PDF ↗',pptxpdf:'PowerPoint to PDF ↗'})[v]}
 $('pdfAction').onchange=()=>{const v=$('pdfAction').value;$('go').textContent=pdfButtonText();$('qualityField').style.display=v==='compress'?'block':'none';$('pdfPagesField').style.display=v==='split'?'block':'none';$('pdfRotateField').style.display=v==='rotate'?'block':'none';
- $('pdfTextField').style.display=['watermark','sign'].includes(v)?'block':'none';$('pdfOcrField').style.display=v==='ocr'?'block':'none';
+ $('pdfTextField').style.display=['watermark','sign'].includes(v)?'block':'none';$('pdfRemoveNote').style.display=v==='removestamps'?'block':'none';$('pdfOcrField').style.display=v==='ocr'?'block':'none';
  $('pdfTextLabel').textContent=v==='watermark'?'Watermark text':'Type your signature name';
  $('pdfText').placeholder=v==='watermark'?'e.g. CONFIDENTIAL':'Your full name';
  $('pdfPagesField').style.display=['split','organize','delete'].includes(v)?'block':'none';
@@ -310,9 +319,11 @@ function setFiles(f){
  if(bad.length){$('queue').textContent='Unsupported file type: '+bad.map(x=>x.name).join(', ');f=f.filter(x=>!bad.includes(x));}
  const tooLarge=f.filter(x=>x.size>300*1024*1024);
  if(tooLarge.length){$('queue').textContent='Files over 300 MB are not accepted because browser memory may be insufficient: '+tooLarge.map(x=>x.name).join(', ');f=f.filter(x=>!tooLarge.includes(x));}
+ if(kind==='image'&&window.novalytiImageAction==='remove-watermark'&&f.length>1){$('queue').textContent='Select one image at a time for watermark removal.';f=f.slice(0,1);}
  if(kind==='pdf'&&action==='merge'&&f.length<2&&f.length>0)$('queue').textContent='Add at least two PDF files to merge.';
  if(kind==='pdf'&&action==='imagepdf'&&!f.length)$('queue').textContent='Choose JPG or PNG images.';
- files=f;$('dropTitle').textContent=f.length?f.map(x=>x.name).join(', '):configs[kind][0];$('hint').textContent=f.length?`${f.length} file(s) · ${fmt(f.reduce((a,x)=>a+x.size,0))}`:'Choose supported files to get started.';update();
+ files=f;$('dropTitle').textContent=f.length?f.map(x=>x.name).join(', '):configs[kind][0];
+ if(kind==='image'&&window.novalytiImageAction==='remove-watermark'&&f[0])loadEraseCanvas(f[0]);$('hint').textContent=f.length?`${f.length} file(s) · ${fmt(f.reduce((a,x)=>a+x.size,0))}`:'Choose supported files to get started.';update();
 }
 function update(){const needsTwo=kind==='pdf'&&$('pdfAction').value==='merge';$('go').disabled=!files.length||(needsTwo&&files.length<2);$('result').style.display='none'}
 $('drop').onclick=e=>{if(e.target.tagName!=='INPUT')$('file').click()};$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};$('drop').ondragleave=()=>$('drop').classList.remove('over');$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');setFiles([...e.dataTransfer.files])};
@@ -323,7 +334,8 @@ $('go').onclick=async()=>{ let quality=Number($('quality').value);
  $('go').disabled=true;$('hint').textContent='Working…';$('queue').textContent='Processing locally — keep this tab open.';$('links').innerHTML='';let totalIn=files.reduce((a,f)=>a+f.size,0),totalOut=0;
 try{
  for(let f of (kind==='pdf'&&['merge','imagepdf'].includes($('pdfAction').value)?[files[0]]:files)){let blob,name=f.name.replace(/\.[^.]+$/,'');
- if(kind==='image'){let img=await loadImage(f),mime=$('format').value,target=Number($('targetSize').value)*Number($('targetUnit').value),useTarget=Number.isFinite(target)&&target>0,scale=Math.min(1,2400/Math.max(img.width,img.height)),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');let encode=async(sc,q)=>{canvas.width=Math.max(1,Math.round(img.width*sc));canvas.height=Math.max(1,Math.round(img.height*sc));ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);return await new Promise(r=>canvas.toBlob(r,mime,q))};if(useTarget&&mime!=='image/png'){let low=.10,high=.95,best=null;for(let i=0;i<9;i++){let q=(low+high)/2,b=await encode(scale,q);if(!b)throw Error('This image format is not supported.');if(b.size<=target){best=b;low=q}else high=q}if(!best){for(let i=0;i<8;i++){scale*=.82;let b=await encode(scale,.10);if(b&&b.size<=target){best=b;break}}}blob=best||await encode(scale,.10);$('queue').textContent=blob.size<=target?'Target size reached.':'Closest result created; this image could not be reduced to the requested size.';}else{blob=await encode(scale,Number($('quality').value)/100);if(useTarget&&mime==='image/png')$('queue').textContent='PNG uses lossless compression; switch to WebP or JPEG for target-size control.';}name+='.'+({'image/webp':'webp','image/jpeg':'jpg','image/png':'png'}[mime]);}
+ if(kind==='image'&&window.novalytiImageAction==='remove-watermark'){blob=await eraseImageWatermark();name+='-watermark-removed.png';}
+ else if(kind==='image'){let img=await loadImage(f),mime=$('format').value,target=Number($('targetSize').value)*Number($('targetUnit').value),useTarget=Number.isFinite(target)&&target>0,scale=Math.min(1,2400/Math.max(img.width,img.height)),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');let encode=async(sc,q)=>{canvas.width=Math.max(1,Math.round(img.width*sc));canvas.height=Math.max(1,Math.round(img.height*sc));ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);return await new Promise(r=>canvas.toBlob(r,mime,q))};if(useTarget&&mime!=='image/png'){let low=.10,high=.95,best=null;for(let i=0;i<9;i++){let q=(low+high)/2,b=await encode(scale,q);if(!b)throw Error('This image format is not supported.');if(b.size<=target){best=b;low=q}else high=q}if(!best){for(let i=0;i<8;i++){scale*=.82;let b=await encode(scale,.10);if(b&&b.size<=target){best=b;break}}}blob=best||await encode(scale,.10);$('queue').textContent=blob.size<=target?'Target size reached.':'Closest result created; this image could not be reduced to the requested size.';}else{blob=await encode(scale,Number($('quality').value)/100);if(useTarget&&mime==='image/png')$('queue').textContent='PNG uses lossless compression; switch to WebP or JPEG for target-size control.';}name+='.'+({'image/webp':'webp','image/jpeg':'jpg','image/png':'png'}[mime]);}
  else if(kind==='pdf'){
    const action=$('pdfAction').value;
    if(action==='imagepdf'){blob=await imagesToPdf(files);name='images-combined.pdf';}
@@ -335,6 +347,7 @@ try{
    else if(action==='organize'){blob=await reorderPdf(f,$('pdfPages').value);name+='-reordered.pdf';}
    else if(action==='delete'){blob=await deletePdfPages(f,$('pdfPages').value);name+='-pages-deleted.pdf';}
    else if(['watermark','pagenumbers','sign'].includes(action)){blob=await addPdfText(f,action,$('pdfText').value);name+=action==='watermark'?'-watermarked.pdf':action==='sign'?'-signed-visually.pdf':'-numbered.pdf';}
+   else if(action==='removestamps'){blob=await removePdfAnnotations(f);name+='-annotations-removed.pdf';}
    else if(action==='ocr'){blob=await ocrPdf(f,$('pdfOcrLanguage').value);name+='-ocr.txt';}
    else if(action==='text'){blob=await pdfToText(f);name+='.txt';}
    else if(['docx','xlsx','pptx'].includes(action)){blob=await pdfToOffice(f,action);name+=({docx:'.docx',xlsx:'.xlsx',pptx:'.pptx'})[action];}
@@ -348,6 +361,52 @@ try{
 }catch(e){$('queue').textContent='Could not compress this file: '+e.message;$('hint').textContent='Try a supported file or a smaller file.'}
 $('go').disabled=false;
 };
+
+let eraseImage=null,eraseMask=null,eraseDrawing=false;
+async function loadEraseCanvas(file){
+ eraseImage=await loadImage(file);const canvas=$('eraseCanvas'),ctx=canvas.getContext('2d');
+ const scale=Math.min(1,1600/Math.max(eraseImage.width,eraseImage.height));
+ canvas.width=Math.max(1,Math.round(eraseImage.width*scale));canvas.height=Math.max(1,Math.round(eraseImage.height*scale));
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(eraseImage,0,0,canvas.width,canvas.height);
+ eraseMask=document.createElement('canvas');eraseMask.width=canvas.width;eraseMask.height=canvas.height;
+}
+function paintErase(e){
+ if(!eraseMask)return;const canvas=$('eraseCanvas'),rect=canvas.getBoundingClientRect();
+ const x=(e.clientX-rect.left)*canvas.width/rect.width,y=(e.clientY-rect.top)*canvas.height/rect.height;
+ const ctx=eraseMask.getContext('2d');ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,Number($('eraseBrush').value)/2,0,Math.PI*2);ctx.fill();
+ const view=canvas.getContext('2d');view.clearRect(0,0,canvas.width,canvas.height);view.drawImage(eraseImage,0,0,canvas.width,canvas.height);
+ view.save();view.globalAlpha=.35;view.drawImage(eraseMask,0,0);view.restore();
+}
+$('eraseCanvas').addEventListener('pointerdown',e=>{eraseDrawing=true;$('eraseCanvas').setPointerCapture(e.pointerId);paintErase(e)});
+$('eraseCanvas').addEventListener('pointermove',e=>{if(eraseDrawing)paintErase(e)});
+$('eraseCanvas').addEventListener('pointerup',()=>eraseDrawing=false);
+$('eraseCanvas').addEventListener('pointercancel',()=>eraseDrawing=false);
+$('clearEraseMask').onclick=()=>{if(!eraseMask)return;eraseMask.getContext('2d').clearRect(0,0,eraseMask.width,eraseMask.height);const c=$('eraseCanvas').getContext('2d');c.clearRect(0,0,$('eraseCanvas').width,$('eraseCanvas').height);c.drawImage(eraseImage,0,0,$('eraseCanvas').width,$('eraseCanvas').height)};
+async function eraseImageWatermark(){
+ if(!eraseImage||!eraseMask)throw Error('Choose an image and brush over the watermark first.');
+ const w=eraseMask.width,h=eraseMask.height,src=document.createElement('canvas');src.width=w;src.height=h;
+ const sc=src.getContext('2d');sc.drawImage(eraseImage,0,0,w,h);
+ const image=sc.getImageData(0,0,w,h),mask=eraseMask.getContext('2d').getImageData(0,0,w,h).data,p=image.data;
+ let marked=0;for(let i=0;i<mask.length;i+=4)if(mask[i+3]>0)marked++;
+ if(!marked)throw Error('Brush over the watermark area before processing.');
+ const original=new Uint8ClampedArray(p),radius=5;
+ for(let pass=0;pass<8;pass++){
+  const next=new Uint8ClampedArray(p);
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+   const i=(y*w+x)*4;if(mask[i+3]===0)continue;
+   let rr=0,gg=0,bb=0,n=0;
+   for(let dy=-radius;dy<=radius;dy+=2)for(let dx=-radius;dx<=radius;dx+=2){
+    if(dx===0&&dy===0)continue;const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=w||yy>=h)continue;
+    const j=(yy*w+xx)*4;if(mask[j+3]===0){rr+=original[j];gg+=original[j+1];bb+=original[j+2];n++;}
+   }
+   if(n){next[i]=rr/n;next[i+1]=gg/n;next[i+2]=bb/n;}
+  }
+  p.set(next);
+ }
+ const out=document.createElement('canvas');out.width=w;out.height=h;out.getContext('2d').putImageData(image,0,0);
+ return await new Promise(resolve=>out.toBlob(resolve,'image/png'));
+}
+
 function loadImage(file){return new Promise((res,rej)=>{let u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=()=>rej(Error('Unsupported image'));i.src=u})}
 async function pdfToText(file){
  if(!window.pdfjsLib)throw Error('PDF tools did not load. Check your internet connection and refresh.');
@@ -409,6 +468,16 @@ async function ocrPdf(file,language){
   }
  } finally {await worker.terminate();}
  return new Blob([pages.join('\n\n')],{type:'text/plain;charset=utf-8'});
+}
+async function removePdfAnnotations(file){
+ const {PDFDocument}=getPdfLib(),doc=await PDFDocument.load(await file.arrayBuffer());
+ let removed=0;
+ for(const page of doc.getPages()){
+  const annots=page.node.lookup(PDFLib.PDFName.of('Annots'));
+  if(annots&&annots.size()>0){removed+=annots.size();page.node.delete(PDFLib.PDFName.of('Annots'));}
+ }
+ if(!removed)throw Error('No removable PDF annotations or stamp objects were found. A watermark flattened into page content cannot be safely removed by this tool.');
+ return new Blob([await doc.save()],{type:'application/pdf'});
 }
 async function addPdfText(file,mode,text){
  const {PDFDocument,StandardFonts,rgb,degrees}=getPdfLib(),doc=await PDFDocument.load(await file.arrayBuffer());
@@ -498,12 +567,12 @@ async function compressAudio(file,q,format,bitrate){
  filters.forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===btn));filterTools()}));
  function openTool(card){
   const panel=document.getElementById('tool'),title=document.getElementById('workspaceTitle'),heading=document.getElementById('workspaceHeading');
-  const kind=card.dataset.kind,action=card.dataset.action;
+  const kind=card.dataset.kind,action=card.dataset.action;window.novalytiImageAction=card.dataset.imageAction||'';
   if(!kind)return;
   const tab=document.querySelector('.tab[data-kind="'+kind+'"]');if(tab)tab.click();
-  if(action){document.getElementById('pdfAction').value=action;document.getElementById('pdfAction').dispatchEvent(new Event('change'));}
+  document.getElementById('imageEraseEditor').style.display=window.novalytiImageAction==='remove-watermark'?'block':'none';document.getElementById('qualityField').style.display=window.novalytiImageAction?'none':'';document.getElementById('formatField').style.display=window.novalytiImageAction?'none':'';document.getElementById('targetField').style.display=window.novalytiImageAction?'none':'';if(window.novalytiImageAction){document.getElementById('file').multiple=false;document.getElementById('file').accept='image/*';document.getElementById('dropTitle').textContent='Choose one image to remove its watermark';document.getElementById('dropSub').textContent='JPG, PNG or WebP';}if(action){document.getElementById('pdfAction').value=action;document.getElementById('pdfAction').dispatchEvent(new Event('change'));}
   panel.hidden=false;title.hidden=false;
-  heading.textContent=card.querySelector('b')?.textContent||'Your tool';
+  heading.textContent=card.querySelector('b')?.textContent||'Your tool';if(window.novalytiImageAction)document.getElementById('go').textContent='Remove selected watermark ↗';
   panel.scrollIntoView({behavior:'smooth',block:'start'});
  }
  cards.forEach(card=>{if(card.tagName==='BUTTON')card.addEventListener('click',()=>openTool(card));});
@@ -514,7 +583,7 @@ async function compressAudio(file,q,format,bitrate){
 
 // Allow SEO landing-page buttons to open the exact conversion mode in the tool panel.
 const requestedTool = new URLSearchParams(window.location.search).get('tool');
-const requestedPdfAction = ({'organize-pdf':'organize','delete-pdf-pages':'delete','pdf-watermark':'watermark','add-page-numbers':'pagenumbers','sign-pdf':'sign','image-to-pdf':'imagepdf','jpg-to-pdf':'imagepdf','pdf-to-jpg':'jpg','pdf-to-photo':'jpg','pdf-to-image':'jpg','pdf-to-png':'png','compress-pdf':'compress','merge-pdf':'merge','split-pdf':'split','rotate-pdf':'rotate','organize-pdf':'organize','delete-pdf-pages':'delete','pdf-watermark':'watermark','add-page-numbers':'pagenumbers','sign-pdf':'sign','ocr-pdf':'ocr','pdf-to-word':'docx','pdf-to-excel':'xlsx','pdf-to-powerpoint':'pptx'}[requestedTool]);
+const requestedPdfAction = ({'remove-pdf-watermark':'removestamps','organize-pdf':'organize','delete-pdf-pages':'delete','pdf-watermark':'watermark','remove-pdf-watermark':'removestamps','add-page-numbers':'pagenumbers','sign-pdf':'sign','image-to-pdf':'imagepdf','jpg-to-pdf':'imagepdf','pdf-to-jpg':'jpg','pdf-to-photo':'jpg','pdf-to-image':'jpg','pdf-to-png':'png','compress-pdf':'compress','merge-pdf':'merge','split-pdf':'split','rotate-pdf':'rotate','organize-pdf':'organize','delete-pdf-pages':'delete','pdf-watermark':'watermark','add-page-numbers':'pagenumbers','sign-pdf':'sign','ocr-pdf':'ocr','pdf-to-word':'docx','pdf-to-excel':'xlsx','pdf-to-powerpoint':'pptx'}[requestedTool]);
 if (requestedPdfAction) {
   document.getElementById('tool').hidden = false;
   document.getElementById('workspaceTitle').hidden = false;
