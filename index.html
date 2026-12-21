@@ -490,6 +490,11 @@ async function compressAudio(file,q,format,bitrate){
   });empty.style.display=count?'none':'block';
  }
  search.addEventListener('input',filterTools);
+ search.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  const first=cards.find(card=>card.style.display!=='none'&&card.tagName==='BUTTON');
+  if(first){e.preventDefault();first.click();}
+ });
  filters.forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===btn));filterTools()}));
  function openTool(card){
   const panel=document.getElementById('tool'),title=document.getElementById('workspaceTitle'),heading=document.getElementById('workspaceHeading');
