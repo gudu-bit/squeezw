@@ -119,6 +119,24 @@ radial-gradient(3px 3px at 87% 12%,#fff 99%,transparent 100%),
 radial-gradient(1px 1px at 94% 54%,#fff 99%,transparent 100%)!important}
 
 </style>
+<style id="novalyti-orbit-loader-style">
+#novalyti-processing{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.94);backdrop-filter:blur(9px);color:#fff;font-family:inherit}
+#novalyti-processing.active{display:flex}
+.nv-loader-card{width:min(90vw,440px);padding:34px 24px 28px;text-align:center;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:radial-gradient(ellipse at center,rgba(16,28,57,.75),rgba(0,0,0,.96) 72%);box-shadow:0 20px 80px #000}
+.nv-space{position:relative;width:250px;height:190px;margin:0 auto 18px;overflow:hidden}
+.nv-sun{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9b0,#ffbd24 38%,#ff6b00 72%);box-shadow:0 0 18px 7px #ff9d24,0 0 48px 15px rgba(255,123,0,.42)}
+.nv-orbit{position:absolute;left:50%;top:50%;border:1px solid rgba(130,183,255,.5);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg)}
+.nv-orbit i{position:absolute;left:50%;top:0;width:9px;height:9px;margin:-4px;border-radius:50%;background:linear-gradient(135deg,#b8f2ff,#287bff);box-shadow:0 0 12px #64baff}
+.nv-orbit.o1{width:76px;height:38px;animation:nv-orbit 18s linear infinite}
+.nv-orbit.o2{width:126px;height:66px;animation:nv-orbit 27s linear infinite}
+.nv-orbit.o3{width:184px;height:98px;animation:nv-orbit 36s linear infinite}
+.nv-orbit.o4{width:238px;height:132px;animation:nv-orbit 48s linear infinite}
+.nv-orbit.o2 i{background:#e7a85a}.nv-orbit.o3 i{width:12px;height:12px;margin:-6px;background:linear-gradient(135deg,#a8efff,#1687ff)}.nv-orbit.o4 i{width:15px;height:15px;margin:-7px;background:linear-gradient(135deg,#fff1b5,#d39a48)}
+@keyframes nv-orbit{from{transform:translate(-50%,-50%) rotate(-18deg)}to{transform:translate(-50%,-50%) rotate(342deg)}}
+.nv-loader-title{font-size:18px;font-weight:750;letter-spacing:.02em;margin:0 0 8px}
+.nv-loader-sub{font-size:13px;opacity:.7;margin:0}
+@media(prefers-reduced-motion:reduce){.nv-orbit{animation:none!important}}
+</style>
 </head>
 <body><div class="novalyti-stars" aria-hidden="true"></div><main class="wrap"><header class="nav"><a class="logo" href="/">◈ NOVALYTI<span>.</span></a><a href="/">All tools</a></header>
 <section class="hero"><div style="color:#2563eb;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase">Free image format converter</div><h1>Convert Images to WebP Online</h1><p>Turn JPG and PNG images into WebP files for faster-loading websites. Convert in your browser, preview the result and download it free.</p></section>
@@ -138,4 +156,8 @@ $('drop').ondrop=e=>{e.preventDefault();$('drop').style.background='#f8fbff';if(
 $('file').onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
 function load(f){if(!/^image\/(jpeg|png)$/.test(f.type)){ $('status').textContent='Please choose a JPG or PNG image.';return;}if(f.size>40*1024*1024){$('status').textContent='Choose an image smaller than 40 MB.';return;}file=f;if(src)URL.revokeObjectURL(src);src=URL.createObjectURL(f);image=new Image();image.onload=()=>{$('convert').disabled=false;$('status').textContent=image.naturalWidth+' × '+image.naturalHeight+' px · '+(f.size/1024).toFixed(1)+' KB';$('result').style.display='none';};image.onerror=()=>$('status').textContent='Could not open this image.';image.src=src;}
 $('convert').onclick=async()=>{if(!image)return;$('convert').disabled=true;$('status').textContent='Converting…';try{const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const ctx=canvas.getContext('2d'),type=$('format').value;if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);}ctx.drawImage(image,0,0);const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Your browser cannot create this format.')),type,Number($('quality').value)/100));const url=URL.createObjectURL(blob),ext=type==='image/jpeg'?'jpg':type==='image/png'?'png':'webp';$('preview').src=url;$('download').href=url;$('download').download=(file.name.replace(/\.[^.]+$/,'')||'image')+'.'+ext;const diff=(1-blob.size/file.size)*100;$('stats').textContent='Original: '+(file.size/1024).toFixed(1)+' KB · New: '+(blob.size/1024).toFixed(1)+' KB · '+(diff>=0?diff.toFixed(1)+'% smaller':Math.abs(diff).toFixed(1)+'% larger');$('result').style.display='block';$('status').textContent='Done. Check the preview and file size before downloading.';}catch(e){$('status').textContent=e.message;}finally{$('convert').disabled=false;}};
-</script></body></html>
+</script><div id="novalyti-processing" aria-live="polite" aria-hidden="true"><div class="nv-loader-card"><div class="nv-space" aria-hidden="true"><div class="nv-sun"></div><div class="nv-orbit o1"><i></i></div><div class="nv-orbit o2"><i></i></div><div class="nv-orbit o3"><i></i></div><div class="nv-orbit o4"><i></i></div></div><p class="nv-loader-title">Your result is on its way</p><p class="nv-loader-sub">Planets are orbiting… please wait while we process your file.</p></div></div>
+<script id="novalyti-processing-script">
+(()=>{const overlay=document.getElementById('novalyti-processing');if(!overlay)return;let activeButton=null;const watched=new Set(['go','run','resize','convert']);const show=button=>{activeButton=button;overlay.classList.add('active');overlay.setAttribute('aria-hidden','false')};const hide=()=>{overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');activeButton=null};document.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||!watched.has(button.id))return;requestAnimationFrame(()=>{if(button.disabled)show(button)})},true);const observer=new MutationObserver(()=>{if(activeButton&&!activeButton.disabled)hide()});observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['disabled']});window.addEventListener('pageshow',hide);})();
+</script>
+</body></html>
