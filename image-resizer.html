@@ -10,6 +10,53 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Novalyti Image Resizer","url":"https://squeezw.vercel.app/image-resizer.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-based image resizer for JPG, PNG and WebP files."}</script>
 <style>
 :root{--bg:#f5f9ff;--panel:#fff;--line:#dce7f5;--text:#29232a;--muted:#706b75;--blue:#2563eb;--deep:#1745a3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:920px;margin:auto;padding:22px 16px 60px}.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px}.logo{font-weight:850;font-size:22px;letter-spacing:-1px;color:var(--text);text-decoration:none}.logo span{color:#eab308}.nav a:last-child{color:var(--blue);font-weight:700}.hero{text-align:center;max-width:720px;margin:auto auto 26px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.1;letter-spacing:-1.5px;margin:10px 0}.hero p{color:var(--muted)}.panel,.content{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0}.drop{display:flex;min-height:150px;align-items:center;justify-content:center;flex-direction:column;border:2px dashed #9bb9ed;border-radius:13px;background:#f8fbff;text-align:center;padding:20px;cursor:pointer}.drop strong{font-size:18px}.drop small{color:var(--muted)}.drop input{display:none}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.field{background:#f8fbff;border:1px solid var(--line);padding:13px;border-radius:11px}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}.field input[type=number],.field select{width:100%;padding:10px;border:1px solid #d5e2f3;border-radius:8px;background:white;font:inherit}.check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}.btn{border:0;border-radius:10px;padding:12px 20px;background:var(--blue);color:white;font-weight:800;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}.status{color:var(--muted);font-size:13px}.preview{display:none;margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f8fbff}.preview img{display:block;max-width:100%;max-height:420px;margin:10px auto;border-radius:8px}.download{display:inline-block;margin-top:10px;color:var(--blue);font-weight:800}.content h2{font-size:22px;margin:0 0 8px}.content p,.content li{color:var(--muted)}.faq details{border-top:1px solid var(--line);padding:12px 0}.faq summary{font-weight:750;cursor:pointer}.footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}@media(max-width:600px){.controls{grid-template-columns:1fr}.panel,.content{padding:15px}.nav{margin-bottom:32px}}
+
+/* Novalyti unified dark-glass visual system */
+:root{--bg:#080d1b;--panel:#111c31;--line:rgba(154,178,224,.18);--text:#f4f7ff;--muted:#a8b4ca;--blue:#8b7cff;--deep:#42d6c8;--pale:#182744}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 10% 8%,rgba(83,69,220,.2),transparent 36%),radial-gradient(ellipse at 90% 28%,rgba(30,196,184,.12),transparent 34%),linear-gradient(145deg,#080d1b,#10172a);color:var(--text);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;z-index:-1;pointer-events:none;width:300px;height:300px;left:-160px;top:30%;border-radius:50%;background:#6558ec;filter:blur(95px);opacity:.18;animation:novalytiGlow 14s ease-in-out infinite alternate}
+.wrap{max-width:1050px}
+.nav{margin-bottom:48px}
+.logo{color:#f5f7ff!important;font-size:23px;letter-spacing:-1.2px}
+.logo span{color:#54e0d0!important}
+.nav a,.back,.link{color:#8fe3dc!important}
+.pill{background:rgba(255,255,255,.06);border:1px solid rgba(165,183,232,.2);color:#dce5f9!important;backdrop-filter:blur(14px);transition:.25s}
+.pill:hover,.nav>a:hover{transform:translateY(-2px)}
+.hero{animation:novalytiRise .7s ease both}
+.eyebrow{display:inline-block;color:#aaa1ff;background:rgba(139,124,255,.12);border:1px solid rgba(139,124,255,.28);padding:7px 13px;border-radius:99px;letter-spacing:1.2px}
+.hero h1{font-size:clamp(36px,5.8vw,62px);letter-spacing:-2.3px}
+.hero h1 span,.grad{background:linear-gradient(100deg,#a79bff,#65d9dd,#a6efc5);background-size:200% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:novalytiGradient 7s ease infinite}
+.hero p{color:#aab6ce}
+.panel,.card,.content{background:linear-gradient(145deg,rgba(21,32,56,.96),rgba(14,23,42,.96))!important;border:1px solid rgba(154,178,224,.2)!important;border-radius:20px!important;color:#f2f5ff;box-shadow:0 24px 70px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045);backdrop-filter:blur(16px)}
+.panel{animation:novalytiRise .85s .08s both}
+.card h2,.card h3,.content h2,.panel h2{color:#f2f5ff}
+.card p,.content p,.content li,.card li{color:#aab6ce}
+.card a,.content a{color:#8fe3dc}
+.grid article,.feature,.field,.stat{background:rgba(255,255,255,.045)!important;border:1px solid rgba(154,178,224,.16)!important;border-radius:14px}
+.grid article,.feature{transition:transform .22s,border-color .22s,box-shadow .22s}
+.grid article:hover,.feature:hover{transform:translateY(-4px);border-color:rgba(66,214,200,.55)!important;box-shadow:0 16px 34px rgba(0,0,0,.18)}
+button,.btn,.primary,.cta{background:linear-gradient(110deg,#8272ff,#39cfc2)!important;color:#071321!important;border:0!important;border-radius:12px!important;font-weight:800;box-shadow:0 8px 24px rgba(100,118,255,.18);transition:transform .2s,box-shadow .2s,filter .2s}
+button:hover,.btn:hover,.primary:hover,.cta:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 13px 30px rgba(100,118,255,.26)}
+button:disabled{opacity:.48}
+.mode,.tab,.secondary,.select{background:rgba(255,255,255,.05)!important;color:#dce5f9!important;border:1px solid rgba(154,178,224,.2)!important}
+.mode.active,.tab.active{background:linear-gradient(120deg,rgba(139,124,255,.26),rgba(66,214,200,.13))!important;border-color:rgba(139,124,255,.65)!important;color:#fff!important}
+.drop,.uploadbar{background:linear-gradient(135deg,rgba(139,124,255,.08),rgba(66,214,200,.045))!important;border:1.5px dashed rgba(127,158,231,.55)!important;border-radius:16px!important;transition:.25s}
+.drop:hover,.uploadbar:hover{border-color:#62ddd2!important;transform:translateY(-2px)}
+input,select,textarea,.editor textarea,.field input,.field select{background:#0b1426!important;color:#f2f5ff!important;border:1px solid rgba(154,178,224,.22)!important;border-radius:10px}
+input::placeholder,textarea::placeholder{color:#7f8da8!important}
+input:focus,select:focus,textarea:focus,.editor textarea:focus{outline:2px solid rgba(139,124,255,.4)!important;border-color:#9387ff!important}
+.editor textarea[readonly]{background:#101c31!important}
+.labels,.muted,.status,.note,.hint,.footer,.file-name{color:#9baac5!important}
+.faq details,.seo-content details{border-color:rgba(154,178,224,.16)!important}
+.faq summary,.seo-content summary{color:#edf2ff}
+.footer{color:#8998b2!important}
+@keyframes novalytiRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes novalytiGradient{0%,100%{background-position:0% center}50%{background-position:100% center}}
+@keyframes novalytiGlow{from{transform:translateY(-20px)}to{transform:translate(40px,35px)}}
+@media(max-width:700px){.wrap{padding-left:14px;padding-right:14px}.nav{margin-bottom:34px}.hero h1{letter-spacing:-1.4px}.panel,.card,.content{padding:16px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 <script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
 </head>
