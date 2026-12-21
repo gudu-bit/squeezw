@@ -584,11 +584,18 @@ async function compressAudio(file,q,format,bitrate){
 
 // Allow SEO landing-page buttons to open the exact conversion mode in the tool panel.
 const requestedTool = new URLSearchParams(window.location.search).get('tool');
-const requestedPdfAction = ({'remove-pdf-watermark':'removestamps','organize-pdf':'organize','delete-pdf-pages':'delete','pdf-watermark':'watermark','remove-pdf-watermark':'removestamps','add-page-numbers':'pagenumbers','sign-pdf':'sign','image-to-pdf':'imagepdf','jpg-to-pdf':'imagepdf','pdf-to-jpg':'jpg','pdf-to-photo':'jpg','pdf-to-image':'jpg','pdf-to-png':'png','compress-pdf':'compress','merge-pdf':'merge','split-pdf':'split','rotate-pdf':'rotate','organize-pdf':'organize','delete-pdf-pages':'delete','pdf-watermark':'watermark','add-page-numbers':'pagenumbers','sign-pdf':'sign','ocr-pdf':'ocr','pdf-to-word':'docx','pdf-to-excel':'xlsx','pdf-to-powerpoint':'pptx'}[requestedTool]);
+const requestedPdfAction = ({
+ 'remove-pdf-watermark':'removestamps','organize-pdf':'organize','delete-pdf-pages':'delete',
+ 'pdf-watermark':'watermark','add-page-numbers':'pagenumbers','sign-pdf':'sign',
+ 'image-to-pdf':'imagepdf','jpg-to-pdf':'imagepdf','pdf-to-jpg':'jpg','pdf-to-photo':'jpg',
+ 'pdf-to-image':'jpg','pdf-to-png':'png','compress-pdf':'compress','merge-pdf':'merge',
+ 'split-pdf':'split','rotate-pdf':'rotate','ocr-pdf':'ocr','pdf-to-word':'docx',
+ 'pdf-to-excel':'xlsx','pdf-to-powerpoint':'pptx'
+}[requestedTool]);
 if (requestedPdfAction) {
   document.getElementById('tool').hidden = false;
   document.getElementById('workspaceTitle').hidden = false;
-  document.getElementById('workspaceHeading').textContent = ({imagepdf:'JPG to PDF',jpg:'PDF to JPG',png:'PDF to PNG'})[requestedPdfAction];
+  document.getElementById('workspaceHeading').textContent = ({imagepdf:'JPG to PDF',jpg:'PDF to JPG',png:'PDF to PNG',removestamps:'Remove PDF annotations',watermark:'Add PDF watermark',organize:'Reorder PDF pages',delete:'Delete PDF pages',pagenumbers:'Add PDF page numbers',sign:'Add visual signature',ocr:'OCR PDF',compress:'Compress PDF',merge:'Merge PDF',split:'Split PDF',rotate:'Rotate PDF',docx:'PDF to Word',xlsx:'PDF to Excel',pptx:'PDF to PowerPoint'})[requestedPdfAction]||'PDF tool';
   const pdfTab = document.querySelector('.tab[data-kind="pdf"]');
   if (pdfTab) pdfTab.click();
   $('pdfAction').value = requestedPdfAction;
