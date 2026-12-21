@@ -31,7 +31,7 @@
   "inLanguage":"en",
   "description":"A browser-based toolkit for image and PDF compression and file conversion.",
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "featureList":["Image compression","PDF compression","PDF merging and splitting","PDF to image conversion","Direct video and audio file downloads","Audio and video tools where browser support allows"]
+  "featureList":["Image compression","PDF compression","PDF merging and splitting","PDF to image conversion","Image to PDF conversion","Direct video and audio file downloads","Audio and video tools where browser support allows"]
 }
 </script>
 <style>
@@ -120,6 +120,7 @@
 <div class="queue" id="queue"></div>
 <div class="result" id="result"><b>Compression complete</b><div class="stats"><div class="stat"><small>Original size</small><b id="before">—</b></div><div class="stat"><small>New size</small><b id="after">—</b></div><div class="stat"><small>Space saved</small><b id="saved">—</b></div></div><div id="links"></div></div>
 </section>
+<section class="features" aria-label="Image and PDF conversion tools" style="margin-top:18px"><a class="feature" href="/guides/image-to-pdf-online.html" style="text-decoration:none;color:inherit"><b>🖼️ Images to PDF</b><p>Combine JPG and PNG photos into one PDF document.</p></a><a class="feature" href="/guides/pdf-to-images-online.html" style="text-decoration:none;color:inherit"><b>📄 PDF to JPG / PNG</b><p>Export every page of a PDF as a separate image.</p></a><a class="feature" href="/pdf-compressor.html" style="text-decoration:none;color:inherit"><b>More PDF tools</b><p>Compress, merge, split, rotate and convert PDF files.</p></a></section>
 <section class="features"><div class="feature">🖼️ <b>Image compression</b><p>Resize and convert JPG, PNG and WebP images using your browser's canvas.</p></div><div class="feature">📄 <b>PDF optimization</b><p>Rebuild PDFs from optimized page images to reduce scanned or image-heavy documents.</p></div><div class="feature">🎬 <b>Media tools</b><p>Video and audio conversion controls are provided where your browser supports recording and decoding APIs.</p></div></section>
 <section class="seo-content" aria-labelledby="guides-heading">
 <h2 id="guides-heading">Free guides: learn how to compress and improve files</h2>
@@ -336,6 +337,15 @@ async function compressAudio(file,q,format,bitrate){
   for(let i=0,o=44;i<ch.length;i++,o+=2){const x=Math.max(-1,Math.min(1,ch[i]));v.setInt16(o,x<0?x*32768:x*32767,true)}
   return {blob:new Blob([bytes],{type:'audio/wav'}),extension:'wav'};
  } finally {if(ac.state!=='closed')await ac.close();}
+}
+// Allow SEO landing-page buttons to open the exact conversion mode in the tool panel.
+const requestedTool = new URLSearchParams(window.location.search).get('tool');
+const requestedPdfAction = {'image-to-pdf':'imagepdf','pdf-to-jpg':'jpg','pdf-to-png':'png'}[requestedTool];
+if (requestedPdfAction) {
+  const pdfTab = document.querySelector('.tab[data-kind="pdf"]');
+  if (pdfTab) pdfTab.click();
+  $('pdfAction').value = requestedPdfAction;
+  $('pdfAction').dispatchEvent(new Event('change'));
 }
 </script><script defer src="/language-selector.js"></script>
 </body></html>
