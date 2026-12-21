@@ -159,7 +159,59 @@ $('fileInput').addEventListener('change',async(event)=>{
 $('clear').onclick=()=>{$('source').value='';$('output').value='';$('count').textContent='0 / 12,000 characters';$('outCount').textContent='Your result appears here';$('status').textContent='Text cleared.';$('source').focus();};
 $('copy').onclick=async()=>{if(!$('output').value){$('status').textContent='There is no result to copy yet.';return;}try{await navigator.clipboard.writeText($('output').value);$('status').textContent='Copied to clipboard.';}catch(e){$('output').select();document.execCommand('copy');$('status').textContent='Copied.';}};
 $('replace').onclick=()=>{if($('output').value){$('source').value=$('output').value;$('count').textContent=$('source').value.length.toLocaleString()+' / 12,000 characters';$('status').textContent='Result moved to the input box.';}};
-$('downloadPdf').onclick=()=>{const text=$('output').value.trim();if(!text){$('status').textContent='Generate a result before creating a PDF.';return;}const win=window.open('','_blank');if(!win){$('status').textContent='Allow pop-ups in your browser to create the PDF.';return;}win.document.open();win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Novalyti AI Writer</title><style>body{font:15px/1.7 Arial,sans-serif;color:#222;padding:40px;max-width:850px;margin:auto}h1{font-size:22px;color:#1745a3;border-bottom:1px solid #ddd;padding-bottom:12px}pre{white-space:pre-wrap;overflow-wrap:break-word;font:inherit}@page{margin:18mm}</style></head><body><h1>Novalyti — Improved Text</h1><pre id="pdfText"></pre><div class="legal-links" style="margin-top:14px;padding-top:12px;border-top:1px solid #e5eaf2;display:flex;gap:14px;flex-wrap:wrap;font-size:14px"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/contact.html">Contact</a></div>
+$('downloadPdf').onclick=()=>{const text=$('output').value.trim();if(!text){$('status').textContent='Generate a result before creating a PDF.';return;}const win=window.open('','_blank');if(!win){$('status').textContent='Allow pop-ups in your browser to create the PDF.';return;}win.document.open();win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Novalyti AI Writer</title><style>body{font:15px/1.7 Arial,sans-serif;color:#222;padding:40px;max-width:850px;margin:auto}h1{font-size:22px;color:#1745a3;border-bottom:1px solid #ddd;padding-bottom:12px}pre{white-space:pre-wrap;overflow-wrap:break-word;font:inherit}@page{margin:18mm}
+/* User-requested pure black galaxy with brighter, larger stars */
+html,body{background:#000!important;background-image:none!important}
+body:before{display:none!important;content:none!important}
+.novalyti-stars{background-color:#000!important;opacity:1!important;background-image:
+radial-gradient(3px 3px at 5% 13%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 11% 71%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 18% 29%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 24% 88%,#dce8ff 99%,transparent 100%),
+radial-gradient(3px 3px at 30% 48%,#fff 99%,transparent 100%),
+radial-gradient(5px 5px at 36% 16%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 42% 73%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 48% 36%,#e5edff 99%,transparent 100%),
+radial-gradient(4px 4px at 54% 91%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 60% 22%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 66% 59%,#dce8ff 99%,transparent 100%),
+radial-gradient(5px 5px at 72% 9%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 78% 79%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 84% 40%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 90% 68%,#eaf0ff 99%,transparent 100%),
+radial-gradient(2px 2px at 96% 18%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 2% 44%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 8% 95%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 15% 5%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 21% 61%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 27% 21%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 33% 97%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 40% 4%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 46% 58%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 52% 27%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 58% 82%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 64% 7%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 70% 46%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 76% 97%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 82% 25%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 88% 87%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 94% 52%,#fff 99%,transparent 100%)!important}
+.novalyti-stars:after{opacity:.95!important;background-image:
+radial-gradient(2px 2px at 7% 31%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 15% 91%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 21% 56%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 32% 7%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 38% 82%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 44% 44%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 56% 13%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 62% 76%,#fff 99%,transparent 100%),
+radial-gradient(4px 4px at 69% 48%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 74% 25%,#fff 99%,transparent 100%),
+radial-gradient(2px 2px at 81% 93%,#fff 99%,transparent 100%),
+radial-gradient(3px 3px at 87% 12%,#fff 99%,transparent 100%),
+radial-gradient(1px 1px at 94% 54%,#fff 99%,transparent 100%)!important}
+
+</style></head><body><h1>Novalyti — Improved Text</h1><pre id="pdfText"></pre><div class="legal-links" style="margin-top:14px;padding-top:12px;border-top:1px solid #e5eaf2;display:flex;gap:14px;flex-wrap:wrap;font-size:14px"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/contact.html">Contact</a></div>
 </body></html>');win.document.close();win.document.getElementById('pdfText').textContent=text;win.focus();win.print();$('status').textContent='In the print window, choose “Save as PDF”.';};
 $('run').onclick=async()=>{const text=$('source').value.trim();if(!text){$('status').textContent='Please enter some text first.';$('source').focus();return;}if(busy)return;busy=true;$('run').disabled=true;$('run').textContent='Working…';$('status').textContent='AI is improving your text…';$('output').value='';try{const response=await fetch('/api/rewrite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,mode,tone:$('tone').value,language:$('language').value})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'The request could not be completed. Please try again.');if(!data.result)throw new Error('The AI returned an empty result. Please try again.');$('output').value=data.result;$('outCount').textContent=data.result.length.toLocaleString()+' characters';$('status').textContent='Done. Please review the result.';}catch(error){$('status').textContent=error.message;}finally{busy=false;$('run').disabled=false;$('run').textContent='✦ '+modeNames[mode];}};
 </script>
