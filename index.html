@@ -47,6 +47,40 @@
 .result{display:none;margin-top:18px;background:#f5f9ff;border:1px solid #dce7f5;border-radius:13px;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.stat{background:#fff;padding:12px;border:1px solid var(--line);border-radius:10px}.stat small{color:var(--muted);display:block}.stat b{font-size:19px}.download{color:#1d4ed8;font-weight:700;text-decoration:none}.queue{margin-top:14px;color:var(--muted);font-size:13px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{border:1px solid var(--line);background:#fff;border-radius:13px;padding:15px}.feature b{display:block;margin:6px 0}.feature p{margin:0;color:var(--muted);font-size:13px}.footer{text-align:center;color:#88808a;font-size:12px;margin-top:25px}
 .seo-content{margin-top:28px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:16px}.seo-content h2{font-size:22px;letter-spacing:-.5px;margin:22px 0 8px}.seo-content h2:first-child{margin-top:0}.seo-content h3{font-size:16px;margin:0 0 6px}.seo-content p{color:var(--muted);margin:0 0 12px}.seo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.seo-grid article{background:#f8fbff;border:1px solid var(--line);border-radius:12px;padding:14px}.seo-grid p{font-size:13px;margin:0}.seo-content details{border-top:1px solid var(--line);padding:12px 0}.seo-content summary{font-weight:700;cursor:pointer}.seo-content details p{margin:8px 0 0}
 @media(max-width:680px){.wrap{padding:18px 14px}.nav{margin-bottom:34px}.controls,.features,.seo-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.panel{padding:14px}.hero h1{letter-spacing:-1px}}
+
+/* Novalyti task-first interface */
+:root{--bg:#f7f8fc;--panel:#fff;--muted:#687386;--line:#e5e9f2;--text:#172033;--a:#4f46e5;--b:#3730a3}
+body{background:var(--bg);color:var(--text)}
+.wrap{max-width:1160px;padding:24px 24px 64px}
+.nav{margin-bottom:34px}.logo{font-size:24px;letter-spacing:-1.2px}.pill{font-size:13px}
+.hero{max-width:760px;margin:0 auto 28px}.hero h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1.8px}.hero p{max-width:620px;margin:12px auto;color:#667085}
+.finder{max-width:820px;margin:0 auto 30px}.finder label{display:block;text-align:center;font-weight:750;font-size:17px;margin-bottom:10px}
+.finderbox{display:flex;align-items:center;gap:10px;padding:7px 9px 7px 16px;background:#fff;border:1px solid #d9deea;border-radius:14px;box-shadow:0 8px 28px rgba(28,39,70,.06)}
+.finderbox input{width:100%;border:0;outline:0;padding:12px 4px;font:inherit;font-size:16px;background:transparent;color:var(--text)}
+.finderbox span{font-size:20px;color:#778198}
+.categorybar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 25px}
+.categorybar button{border:1px solid var(--line);background:#fff;color:#475467;border-radius:999px;padding:8px 15px;font-weight:650;cursor:pointer}
+.categorybar button.active{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
+.directory-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 12px}
+.directory-head h2{font-size:21px;letter-spacing:-.5px;margin:0}.directory-head p{margin:0;color:var(--muted);font-size:13px}
+.toolgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.toolcard{display:flex;gap:12px;align-items:flex-start;text-align:left;min-height:104px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--text);cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.toolcard:hover{transform:translateY(-2px);border-color:#a5b4fc;box-shadow:0 8px 24px rgba(28,39,70,.07)}
+.toolicon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:#eef2ff;color:#4338ca;font-size:20px}
+.toolcard b{display:block;font-size:14px;margin:1px 0 4px}.toolcard small{display:block;color:#667085;font-size:12px;line-height:1.4}
+.toolcard.soon{cursor:default;background:#fafbfe}.soonlabel{display:inline-block;margin-top:6px;font-size:10px;font-weight:750;letter-spacing:.4px;color:#8a5b12;background:#fff4d6;padding:3px 7px;border-radius:20px}
+.empty-tools{display:none;text-align:center;color:var(--muted);padding:24px;border:1px dashed var(--line);border-radius:14px;background:#fff}
+#tool[hidden]{display:none!important}.workspace-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 14px}
+.workspace-title h2{margin:0;font-size:22px}.back-tools{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:650;color:#344054}
+.panel{border-radius:16px;box-shadow:0 10px 30px rgba(28,39,70,.06)}
+.tab.active{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
+.btn{background:#4f46e5}.btn:hover{background:#3730a3;box-shadow:0 0 0 3px #e0e7ff}
+.drop{background:#fafbff;border-color:#b8c4dc}
+.features{margin-top:24px}
+@media(max-width:900px){.toolgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.wrap{padding:16px 14px 48px}.toolgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.toolcard{padding:12px;min-height:110px;gap:9px}.toolicon{width:34px;height:34px;flex-basis:34px}.directory-head{display:block}.directory-head p{margin-top:4px}.nav{margin-bottom:26px}.hero{margin-bottom:22px}.finderbox{padding-left:12px}}
+@media(max-width:380px){.toolgrid{grid-template-columns:1fr}}
+
 </style>
 <script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
 <link rel="alternate" hreflang="en" href="https://squeezw.vercel.app/">
@@ -65,7 +99,39 @@
 <body><main class="wrap">
 <header class="nav"><div class="logo">◈ NOVALYTI<span>.</span></div><a class="pill" href="/ai-writer.html" style="text-decoration:none;color:#1d4ed8;font-weight:700">✦ AI Writer</a></header>
 <section class="hero"><div class="eyebrow">Free online file tools</div><h1>Free Online <span class="grad">Image &amp; PDF Compressor</span></h1><p>Compress JPG, PNG and WebP images, reduce PDF file sizes, merge or split PDFs, and convert supported files online. Use Novalyti free in your browser, with no software installation.</p></section>
-<section class="panel" id="tool">
+
+<section class="finder" aria-label="Find a tool">
+ <label for="toolSearch">What do you want to do today?</label>
+ <div class="finderbox"><span aria-hidden="true">⌕</span><input id="toolSearch" type="search" placeholder="Search: PDF to JPG, merge PDF, compress image..." autocomplete="off"><span aria-hidden="true">⌘ K</span></div>
+ <div class="categorybar" role="group" aria-label="Filter tools">
+  <button class="active" type="button" data-filter="all">All tools</button><button type="button" data-filter="pdf">PDF</button><button type="button" data-filter="image">Image</button><button type="button" data-filter="media">Video &amp; Audio</button><button type="button" data-filter="writing">AI &amp; Writing</button>
+ </div>
+ <div class="directory-head"><h2>Popular tools</h2><p>Choose one tool. We’ll open only what you need.</p></div>
+ <div class="toolgrid" id="toolGrid">
+  <button class="toolcard" type="button" data-kind="pdf" data-action="jpg" data-category="pdf" data-search="pdf to jpg photo image convert pages"><span class="toolicon">▧</span><span><b>PDF to JPG</b><small>Turn each PDF page into a photo.</small></span></button>
+  <button class="toolcard" type="button" data-kind="pdf" data-action="png" data-category="pdf" data-search="pdf to png photo image convert pages"><span class="toolicon">▧</span><span><b>PDF to PNG</b><small>Save PDF pages as clear PNG images.</small></span></button>
+  <button class="toolcard" type="button" data-kind="pdf" data-action="imagepdf" data-category="pdf" data-search="jpg png image photo to pdf combine"><span class="toolicon">▤</span><span><b>JPG to PDF</b><small>Combine photos into one PDF.</small></span></button>
+  <button class="toolcard" type="button" data-kind="pdf" data-action="compress" data-category="pdf" data-search="compress reduce pdf size smaller"><span class="toolicon">⇩</span><span><b>Compress PDF</b><small>Make a PDF file smaller.</small></span></button>
+  <button class="toolcard" type="button" data-kind="pdf" data-action="merge" data-category="pdf" data-search="merge combine join pdf files"><span class="toolicon">⊕</span><span><b>Merge PDF</b><small>Join multiple PDFs into one file.</small></span></button>
+  <button class="toolcard" type="button" data-kind="pdf" data-action="split" data-category="pdf" data-search="split extract separate pdf pages"><span class="toolicon">⫶</span><span><b>Split PDF</b><small>Extract the pages you need.</small></span></button>
+  <button class="toolcard" type="button" data-kind="pdf" data-action="rotate" data-category="pdf" data-search="rotate turn pdf page"><span class="toolicon">⟳</span><span><b>Rotate PDF</b><small>Turn pages to the right direction.</small></span></button>
+  <button class="toolcard" type="button" data-kind="pdf" data-action="docx" data-category="pdf" data-search="pdf to word docx text"><span class="toolicon">W</span><span><b>PDF to Word</b><small>Extract selectable text to DOCX.</small></span></button>
+  <button class="toolcard" type="button" data-kind="pdf" data-action="xlsx" data-category="pdf" data-search="pdf to excel xlsx text spreadsheet"><span class="toolicon">▦</span><span><b>PDF to Excel</b><small>Export selectable text to XLSX.</small></span></button>
+  <button class="toolcard" type="button" data-kind="pdf" data-action="pptx" data-category="pdf" data-search="pdf to powerpoint pptx slides"><span class="toolicon">▣</span><span><b>PDF to PowerPoint</b><small>Export selectable text to slides.</small></span></button>
+  <button class="toolcard" type="button" data-kind="image" data-category="image" data-search="compress image jpg jpeg png webp resize"><span class="toolicon">▧</span><span><b>Compress Image</b><small>Reduce JPG, PNG and WebP size.</small></span></button>
+  <button class="toolcard" type="button" data-kind="video" data-category="media" data-search="compress video mp4 webm"><span class="toolicon">▶</span><span><b>Compress Video</b><small>Reduce video size in supported browsers.</small></span></button>
+  <button class="toolcard" type="button" data-kind="audio" data-category="media" data-search="compress audio mp3 wav convert"><span class="toolicon">♫</span><span><b>Compress Audio</b><small>Convert audio to MP3 or WAV.</small></span></button>
+  <a class="toolcard" href="/ai-writer.html" data-category="writing" data-search="ai writer humanize paraphrase grammar summarize"><span class="toolicon">✦</span><span><b>AI Writer</b><small>Rewrite, improve and summarize text.</small></span></a>
+  <div class="toolcard soon" data-category="pdf" data-search="edit pdf edit text images annotations"><span class="toolicon">✎</span><span><b>Edit PDF</b><small>Add text and annotations to PDF files.</small><span class="soonlabel">IN DEVELOPMENT</span></span></div>
+  <div class="toolcard soon" data-category="pdf" data-search="sign pdf electronic signature"><span class="toolicon">✍</span><span><b>Sign PDF</b><small>Place a signature on a document.</small><span class="soonlabel">IN DEVELOPMENT</span></span></div>
+  <div class="toolcard soon" data-category="pdf" data-search="protect pdf password encrypt unlock"><span class="toolicon">⌑</span><span><b>Protect PDF</b><small>Password protection and unlocking.</small><span class="soonlabel">IN DEVELOPMENT</span></span></div>
+  <div class="toolcard soon" data-category="pdf" data-search="ocr scanned pdf recognize text"><span class="toolicon">Aa</span><span><b>OCR PDF</b><small>Recognize text in scanned pages.</small><span class="soonlabel">IN DEVELOPMENT</span></span></div>
+  <div class="toolcard soon" data-category="pdf" data-search="watermark pdf page numbers organize reorder delete crop repair"><span class="toolicon">▤</span><span><b>More PDF tools</b><small>Watermark, page numbers and page organizer.</small><span class="soonlabel">IN DEVELOPMENT</span></span></div>
+ </div>
+ <div class="empty-tools" id="emptyTools">No matching tool found. Try another search, such as “PDF to JPG”.</div>
+</section>
+<div class="workspace-title" id="workspaceTitle" hidden><h2 id="workspaceHeading">Your tool</h2><button class="back-tools" id="backTools" type="button">← All tools</button></div>
+<section class="panel" id="tool" hidden>
 <div class="tabs" role="tablist"><button class="tab active" data-kind="image">▧ Images</button><button class="tab" data-kind="pdf">▤ PDF</button><button class="tab" data-kind="video">▶ Video</button><button class="tab" data-kind="audio">♫ Audio</button></div>
 <label class="drop" id="drop"><div class="uploadicon" id="ico">⇧</div><strong id="dropTitle">Drop your images here</strong><small id="dropSub">or click to browse · JPG, PNG, WebP</small><input id="file" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
 <div class="controls">
@@ -338,10 +404,44 @@ async function compressAudio(file,q,format,bitrate){
   return {blob:new Blob([bytes],{type:'audio/wav'}),extension:'wav'};
  } finally {if(ac.state!=='closed')await ac.close();}
 }
+
+/* Search-first tool finder and focused workspace */
+(function(){
+ const search=document.getElementById('toolSearch'),grid=document.getElementById('toolGrid'),empty=document.getElementById('emptyTools');
+ const cards=[...grid.querySelectorAll('.toolcard')],filters=[...document.querySelectorAll('[data-filter]')];
+ let activeFilter='all';
+ function filterTools(){
+  const q=(search.value||'').toLowerCase().trim();let count=0;
+  cards.forEach(card=>{const category=card.dataset.category||'',hay=(card.dataset.search||'')+' '+card.textContent.toLowerCase();
+   const ok=(activeFilter==='all'||category===activeFilter)&&( !q||hay.includes(q));
+   card.style.display=ok?'flex':'none';if(ok)count++;
+  });empty.style.display=count?'none':'block';
+ }
+ search.addEventListener('input',filterTools);
+ filters.forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===btn));filterTools()}));
+ function openTool(card){
+  const panel=document.getElementById('tool'),title=document.getElementById('workspaceTitle'),heading=document.getElementById('workspaceHeading');
+  const kind=card.dataset.kind,action=card.dataset.action;
+  if(!kind)return;
+  const tab=document.querySelector('.tab[data-kind="'+kind+'"]');if(tab)tab.click();
+  if(action){document.getElementById('pdfAction').value=action;document.getElementById('pdfAction').dispatchEvent(new Event('change'));}
+  panel.hidden=false;title.hidden=false;
+  heading.textContent=card.querySelector('b')?.textContent||'Your tool';
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ cards.forEach(card=>{if(card.tagName==='BUTTON')card.addEventListener('click',()=>openTool(card));});
+ document.getElementById('backTools').addEventListener('click',()=>{document.getElementById('tool').hidden=true;document.getElementById('workspaceTitle').hidden=true;document.querySelector('.finder').scrollIntoView({behavior:'smooth',block:'start'});});
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus();}});
+ window.openNovalytiTool=(kind,action)=>{const card=cards.find(c=>c.dataset.kind===kind&&(!action||c.dataset.action===action));if(card)openTool(card);};
+})();
+
 // Allow SEO landing-page buttons to open the exact conversion mode in the tool panel.
 const requestedTool = new URLSearchParams(window.location.search).get('tool');
 const requestedPdfAction = {'image-to-pdf':'imagepdf','pdf-to-jpg':'jpg','pdf-to-png':'png'}[requestedTool];
 if (requestedPdfAction) {
+  document.getElementById('tool').hidden = false;
+  document.getElementById('workspaceTitle').hidden = false;
+  document.getElementById('workspaceHeading').textContent = ({imagepdf:'JPG to PDF',jpg:'PDF to JPG',png:'PDF to PNG'})[requestedPdfAction];
   const pdfTab = document.querySelector('.tab[data-kind="pdf"]');
   if (pdfTab) pdfTab.click();
   $('pdfAction').value = requestedPdfAction;
