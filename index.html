@@ -81,6 +81,45 @@ body{background:var(--bg);color:var(--text)}
 @media(max-width:640px){.wrap{padding:16px 14px 48px}.toolgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.toolcard{padding:12px;min-height:110px;gap:9px}.toolicon{width:34px;height:34px;flex-basis:34px}.directory-head{display:block}.directory-head p{margin-top:4px}.nav{margin-bottom:26px}.hero{margin-bottom:22px}.finderbox{padding-left:12px}}
 @media(max-width:380px){.toolgrid{grid-template-columns:1fr}}
 
+
+/* Squeeze requested green + black theme */
+:root{
+  --bg:#087B55;--panel:#000000;--muted:#000000;--line:#000000;
+  --text:#000000;--a:#000000;--b:#000000;
+  color-scheme:light;
+}
+html,body{background:#087B55!important;color:#000!important}
+body{background:#087B55!important;color:#000!important}
+.wrap,.hero,.finder,.directory-head,.seo-content{color:#000!important}
+.nav .logo,.hero h1,.hero p,.eyebrow,.grad,.directory-head h2,
+.finder label,.seo-content h2,.seo-content h3,.seo-content p,
+.footer,.hint,.queue{color:#000!important}
+.pill,.panel,.feature,.seo-content,.seo-grid article,.toolcard,
+.empty-tools,.result,.stat,.field,.finderbox,.categorybar button,
+.back-tools,.tab,.drop{
+  background:#000!important;color:#087B55!important;border-color:#000!important;
+}
+.pill,.toolcard,.toolcard b,.toolcard small,.feature,.feature b,.feature p,
+.seo-content,.seo-content p,.seo-content summary,.seo-grid article,
+.categorybar button,.categorybar button.active,.tab,.tab.active,
+.back-tools,.drop strong,.drop small,.field label,.target-note,
+.result,.stat,.stat small,.stat b,.queue,.download,.hint,.finderbox input,
+.finderbox span{color:#087B55!important}
+.finderbox input,.field input[type=number],.field select{
+  background:#087B55!important;color:#000!important;border:1px solid #000!important;
+}
+.btn,.action .btn,.categorybar button.active{
+  background:#000!important;color:#087B55!important;border:1px solid #000!important;
+}
+.btn:hover,.toolcard:hover,.drop:hover,.drop.over{
+  background:#000!important;color:#087B55!important;border-color:#000!important;
+}
+.toolicon,.uploadicon,.soonlabel{
+  background:#087B55!important;color:#000!important;border:1px solid #000!important;
+}
+a,.download{color:#000!important}
+input,select,textarea{accent-color:#000}
+:focus-visible{outline:2px solid #000!important;outline-offset:2px}
 </style>
 <script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
 <link rel="alternate" hreflang="en" href="https://squeezw.vercel.app/">
