@@ -5,9 +5,9 @@
   <url><loc>https://squeezw.vercel.app/image-compressor.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://squeezw.vercel.app/pdf-compressor.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://squeezw.vercel.app/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://squeezw.vercel.app/privacy.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://squeezw.vercel.app/terms.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://squeezw.vercel.app/contact.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://squeezw.vercel.app/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://squeezw.vercel.app/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://squeezw.vercel.app/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://squeezw.vercel.app/guides/compress-images-online.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://squeezw.vercel.app/guides/compress-pdf-online.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://squeezw.vercel.app/guides/humanize-ai-text.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -60,7 +60,9 @@
   <url><loc>https://squeezw.vercel.app/jpg-to-webp.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://squeezw.vercel.app/merge-pdf-online.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://squeezw.vercel.app/split-pdf-online.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://squeezw.vercel.app/guides/image-to-pdf-online.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>\n  <url><loc>https://squeezw.vercel.app/guides/pdf-to-images-online.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>\n  <url><loc>https://squeezw.vercel.app/guides/ocr-pdf-online.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://squeezw.vercel.app/guides/image-to-pdf-online.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://squeezw.vercel.app/guides/pdf-to-images-online.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://squeezw.vercel.app/guides/ocr-pdf-online.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://squeezw.vercel.app/guides/reorder-pdf-pages-online.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://squeezw.vercel.app/guides/delete-pdf-pages-online.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://squeezw.vercel.app/guides/remove-pdf-annotations-online.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
