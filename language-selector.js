@@ -18,21 +18,33 @@
     code = (code || "").toLowerCase();
     if (code.indexOf("zh") === 0) return "zh-cn";
     var shortCode = code.split("-")[0];
-    return supported.indexOf(shortCode) !== -1 ? shortCode : "en";
+    return supported.indexOf(shortCode) !== -1 ? shortCode : null;
   }
   function browserLanguage() {
-    var choices = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    // navigator.language is the browser's primary language; use the preference
+    // list only when the primary language is unavailable or unsupported.
+    var primary = normalize(navigator.language);
+    if (primary) return primary;
+    var choices = navigator.languages || [];
     for (var i = 0; i < choices.length; i++) {
       var candidate = normalize(choices[i]);
-      if (candidate !== "en" || String(choices[i]).toLowerCase().indexOf("en") === 0) return candidate;
+      if (candidate) return candidate;
     }
     return "en";
   }
   var saved = null;
   try { saved = localStorage.getItem("novalyti-language"); } catch (e) {}
-  // Keep English as the default. Never redirect visitors based on browser language or IP.
-  // A translated page opens only when the visitor chooses a language from the selector.
-  var current = saved && supported.indexOf(saved) !== -1 ? saved : "en";
+  var current = saved && supported.indexOf(saved) !== -1 ? saved : browserLanguage();
+
+  // Automatically open the matching translated landing page for the browser's
+  // primary language. Visitors can still override it with the language selector.
+  if (isEnglishLanding && current !== "en" && !new URLSearchParams(window.location.search).has("tool")) {
+    var destination = "/" + current + "/" + page;
+    if (window.location.pathname !== destination) {
+      window.location.replace(destination);
+      return;
+    }
+  }
 
   var wrap = document.createElement("div");
   wrap.style.cssText = "position:fixed;z-index:99999;top:12px;right:12px;background:#fff;padding:6px;border:1px solid #dce7f5;border-radius:10px;box-shadow:0 2px 12px #0001";
