@@ -30,17 +30,9 @@
   }
   var saved = null;
   try { saved = localStorage.getItem("novalyti-language"); } catch (e) {}
-  var current = saved && supported.indexOf(saved) !== -1 ? saved : browserLanguage();
-
-  // Automatically open a translated landing page for visitors whose browser language is supported.
-  // Only redirect the homepage and the three main tool entry pages; never interrupt guide URLs.
-  if (isEnglishLanding && current !== "en" && !new URLSearchParams(window.location.search).has("tool")) {
-    var destination = "/" + current + "/" + page;
-    if (window.location.pathname !== destination) {
-      window.location.replace(destination);
-      return;
-    }
-  }
+  // Keep English as the default. Never redirect visitors based on browser language or IP.
+  // A translated page opens only when the visitor chooses a language from the selector.
+  var current = saved && supported.indexOf(saved) !== -1 ? saved : "en";
 
   var wrap = document.createElement("div");
   wrap.style.cssText = "position:fixed;z-index:99999;top:12px;right:12px;background:#fff;padding:6px;border:1px solid #dce7f5;border-radius:10px;box-shadow:0 2px 12px #0001";
